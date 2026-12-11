@@ -498,12 +498,6 @@
             Open Gallery
           </button>
         </form>
-
-        <div class="mt-6 pt-6 border-t border-borderSubtle">
-          <button onclick="fillDemoGallery()" class="inline-flex items-center gap-2 text-[11px] text-sand hover:text-sandHover bg-sand/10 hover:bg-sand/15 border border-sand/30 px-4 py-2 rounded-full transition-all">
-            <span>✨ Try Demo Client Gallery (Sarah &amp; Tom · PIN: 1234)</span>
-          </button>
-        </div>
       </div>
     </div>
 
@@ -691,6 +685,7 @@
               <input type="file" multiple accept="image/*" onchange="adminUploadPortfolioFile(event)" class="hidden" />
             </label>
           </div>
+          <p class="text-[11px] text-muted mt-3">Drag and drop cards below (or use <span class="text-bone">← / →</span>) to set the exact display order across all devices.</p>
         </div>
 
         <div id="adminPortfolioGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
@@ -977,35 +972,7 @@ create policy "Allow public photo portal sync"
       { id: 'p9', category: 'Couples', title: 'Barefoot Tide', location: 'V-Wall, Nambucca', format: 'Sony a7 III', url: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80' }
     ];
 
-    const DEFAULT_GALLERIES = [
-      {
-        id: 'gal_demo_1',
-        slug: 'sarah-tom',
-        pin: '1234',
-        clientName: 'Sarah & Tom',
-        title: 'Sarah & Tom — Golden Hour Beach',
-        date: '2026-12-12',
-        location: 'Nambucca Heads, NSW',
-        selectionLimit: 5,
-        status: 'Proofing Open',
-        externalArchiveUrl: '',
-        proofs: [
-          { id: 'pr1', filename: 'BM_0104.jpg', url: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=80', favourite: true, note: 'Love the warm light on this one!' },
-          { id: 'pr2', filename: 'BM_0112.jpg', url: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=80', favourite: true, note: 'Would love this in B&W' },
-          { id: 'pr3', filename: 'BM_0119.jpg', url: 'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=1000&q=80', favourite: false, note: '' },
-          { id: 'pr4', filename: 'BM_0126.jpg', url: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1000&q=80', favourite: false, note: '' },
-          { id: 'pr5', filename: 'BM_0133.jpg', url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80', favourite: false, note: '' },
-          { id: 'pr6', filename: 'BM_0141.jpg', url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80', favourite: false, note: '' },
-          { id: 'pr7', filename: 'BM_0148.jpg', url: 'https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1000&q=80', favourite: false, note: '' },
-          { id: 'pr8', filename: 'BM_0155.jpg', url: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=80', favourite: false, note: '' }
-        ],
-        finals: [
-          { id: 'fn1', filename: 'BM_0104_FINAL.jpg', url: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1600&q=90' },
-          { id: 'fn2', filename: 'BM_0112_FINAL.jpg', url: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1600&q=90' },
-          { id: 'fn3', filename: 'BM_0119_FINAL.jpg', url: 'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=1600&q=90' }
-        ]
-      }
-    ];
+    const DEFAULT_GALLERIES = [];
 
     // -------------------- STATE MANAGEMENT --------------------
     let state = {
@@ -1037,11 +1004,19 @@ create policy "Allow public photo portal sync"
     let isAdminUnlocked = false;
     let supaClient = null;
     let hasLoadedInitialLocalState = false;
+    let draggedPortfolioIdx = null;
+    let touchDragPortfolioIdx = null;
+    let touchOverPortfolioIdx = null;
 
     // Coalesced R2 site-data.json publishing queue
     let r2PublishInFlight = false;
     let r2PublishQueued = false;
     let r2PublishWaiters = [];
+
+    function stripLegacyDemoGalleries(list) {
+      if (!Array.isArray(list)) return [];
+      return list.filter(g => g && g.id !== 'gal_demo_1');
+    }
 
     function loadState() {
       try {
@@ -1062,7 +1037,7 @@ create policy "Allow public photo portal sync"
             state.portfolio = [...DEFAULT_PORTFOLIO];
           }
 
-          state.galleries = Array.isArray(parsed.galleries) ? parsed.galleries : JSON.parse(JSON.stringify(DEFAULT_GALLERIES));
+          state.galleries = stripLegacyDemoGalleries(parsed.galleries);
           state.bookings = Array.isArray(parsed.bookings) ? parsed.bookings : [];
           state.settings = { ...state.settings, ...(parsed.settings || {}) };
         } else {
@@ -1070,7 +1045,7 @@ create policy "Allow public photo portal sync"
           state.updatedAt = 0;
           state.hasCustomPortfolio = false;
           state.portfolio = [...DEFAULT_PORTFOLIO];
-          state.galleries = JSON.parse(JSON.stringify(DEFAULT_GALLERIES));
+          state.galleries = [];
           state.bookings = [];
         }
       } catch (e) {
@@ -1078,7 +1053,7 @@ create policy "Allow public photo portal sync"
         state.updatedAt = 0;
         state.hasCustomPortfolio = false;
         state.portfolio = [...DEFAULT_PORTFOLIO];
-        state.galleries = JSON.parse(JSON.stringify(DEFAULT_GALLERIES));
+        state.galleries = [];
       }
       if (!state.settings.r2WorkerUrl || !state.settings.r2WorkerUrl.trim()) {
         state.settings.r2WorkerUrl = DEFAULT_R2_WORKER_URL;
@@ -1209,7 +1184,7 @@ create policy "Allow public photo portal sync"
           }
         }
         if (Array.isArray(remote.galleries)) {
-          state.galleries = remote.galleries;
+          state.galleries = stripLegacyDemoGalleries(remote.galleries);
         }
         if (Array.isArray(remote.bookings)) {
           state.bookings = remote.bookings;
@@ -1750,12 +1725,6 @@ create policy "Allow public photo portal sync"
     }
 
     // -------------------- SECTION 4: CLIENT GALLERY PORTAL --------------------
-    function fillDemoGallery() {
-      document.getElementById('clientSlugInput').value = 'sarah-tom';
-      document.getElementById('clientPinInput').value = '1234';
-      openClientGallery('sarah-tom', '1234');
-    }
-
     function handleClientGalleryLogin(e) {
       e.preventDefault();
       const slug = document.getElementById('clientSlugInput').value.trim().toLowerCase();
@@ -2501,6 +2470,117 @@ create policy "Allow public photo portal sync"
     }
 
     // -------------------- ADMIN TAB 3: PORTFOLIO MANAGER --------------------
+    function movePortfolioItem(fromIdx, toIdx) {
+      if (
+        fromIdx === null ||
+        toIdx === null ||
+        fromIdx === toIdx ||
+        fromIdx < 0 ||
+        toIdx < 0 ||
+        fromIdx >= state.portfolio.length ||
+        toIdx >= state.portfolio.length
+      ) {
+        return;
+      }
+      const [moved] = state.portfolio.splice(fromIdx, 1);
+      state.portfolio.splice(toIdx, 0, moved);
+      state.hasCustomPortfolio = true;
+      saveState();
+      renderPortfolio();
+      renderAdminPortfolio();
+      showToast(isR2Configured() ? 'Portfolio order updated & synced across all devices' : 'Portfolio order updated');
+    }
+
+    function handlePortfolioDragStart(e, idx) {
+      draggedPortfolioIdx = idx;
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', String(idx));
+      }
+      const card = e.currentTarget;
+      setTimeout(() => {
+        if (card) card.classList.add('opacity-45', 'scale-[0.98]');
+      }, 0);
+    }
+
+    function handlePortfolioDragOver(e, idx) {
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+      const card = e.currentTarget;
+      if (draggedPortfolioIdx !== null && draggedPortfolioIdx !== idx) {
+        card.classList.add('border-sand', 'ring-2', 'ring-sand/50');
+      }
+    }
+
+    function handlePortfolioDragLeave(e) {
+      e.currentTarget.classList.remove('border-sand', 'ring-2', 'ring-sand/50');
+    }
+
+    function handlePortfolioDrop(e, targetIdx) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('border-sand', 'ring-2', 'ring-sand/50');
+      const fromIdx = draggedPortfolioIdx !== null
+        ? draggedPortfolioIdx
+        : Number(e.dataTransfer?.getData('text/plain'));
+      draggedPortfolioIdx = null;
+      if (!Number.isNaN(fromIdx) && fromIdx !== targetIdx) {
+        movePortfolioItem(fromIdx, targetIdx);
+      } else {
+        renderAdminPortfolio();
+      }
+    }
+
+    function handlePortfolioDragEnd(e) {
+      draggedPortfolioIdx = null;
+      document.querySelectorAll('.portfolio-sort-card').forEach(el => {
+        el.classList.remove('opacity-45', 'scale-[0.98]', 'border-sand', 'ring-2', 'ring-sand/50');
+      });
+    }
+
+    function handlePortfolioTouchStart(e, idx) {
+      if (e.target.closest('button')) return;
+      touchDragPortfolioIdx = idx;
+      touchOverPortfolioIdx = idx;
+      e.currentTarget.classList.add('opacity-60', 'border-sand', 'ring-2', 'ring-sand/40');
+    }
+
+    function handlePortfolioTouchMove(e) {
+      if (touchDragPortfolioIdx === null) return;
+      e.preventDefault();
+      const touch = e.touches?.[0];
+      if (!touch) return;
+      const elUnder = document.elementFromPoint(touch.clientX, touch.clientY);
+      const targetCard = elUnder?.closest('.portfolio-sort-card');
+      document.querySelectorAll('.portfolio-sort-card').forEach(card => {
+        const cardIdx = Number(card.dataset.idx);
+        if (cardIdx !== touchDragPortfolioIdx) {
+          card.classList.remove('border-sand', 'ring-2', 'ring-sand/60');
+        }
+      });
+      if (targetCard) {
+        const overIdx = Number(targetCard.dataset.idx);
+        if (!Number.isNaN(overIdx)) {
+          touchOverPortfolioIdx = overIdx;
+          if (overIdx !== touchDragPortfolioIdx) {
+            targetCard.classList.add('border-sand', 'ring-2', 'ring-sand/60');
+          }
+        }
+      }
+    }
+
+    function handlePortfolioTouchEnd() {
+      const fromIdx = touchDragPortfolioIdx;
+      const toIdx = touchOverPortfolioIdx;
+      touchDragPortfolioIdx = null;
+      touchOverPortfolioIdx = null;
+      document.querySelectorAll('.portfolio-sort-card').forEach(card => {
+        card.classList.remove('opacity-60', 'border-sand', 'ring-2', 'ring-sand/40', 'ring-sand/60');
+      });
+      if (fromIdx !== null && toIdx !== null && fromIdx !== toIdx) {
+        movePortfolioItem(fromIdx, toIdx);
+      }
+    }
+
     function renderAdminPortfolio() {
       updateR2StatusUI();
       const grid = document.getElementById('adminPortfolioGrid');
@@ -2508,17 +2588,49 @@ create policy "Allow public photo portal sync"
         grid.innerHTML = `<div class="col-span-full bg-surface border border-borderSubtle rounded-2xl p-10 text-center text-xs text-muted">No portfolio photos currently displayed. Upload new photos above or click <strong>Restore Demo Photos</strong>.</div>`;
         return;
       }
-      grid.innerHTML = state.portfolio.map(p => `
-        <div class="relative group bg-surface border border-borderSubtle rounded-xl overflow-hidden">
-          <img src="${escapeHtml(p.url)}" class="w-full aspect-[4/5] object-cover" />
+      const total = state.portfolio.length;
+      grid.innerHTML = state.portfolio.map((p, idx) => `
+        <div
+          data-idx="${idx}"
+          draggable="true"
+          ondragstart="handlePortfolioDragStart(event, ${idx})"
+          ondragover="handlePortfolioDragOver(event, ${idx})"
+          ondragleave="handlePortfolioDragLeave(event)"
+          ondrop="handlePortfolioDrop(event, ${idx})"
+          ondragend="handlePortfolioDragEnd(event)"
+          ontouchstart="handlePortfolioTouchStart(event, ${idx})"
+          ontouchmove="handlePortfolioTouchMove(event)"
+          ontouchend="handlePortfolioTouchEnd()"
+          class="portfolio-sort-card relative group bg-surface border border-borderSubtle rounded-xl overflow-hidden cursor-grab active:cursor-grabbing select-none transition-all"
+        >
+          <img src="${escapeHtml(p.url)}" draggable="false" class="w-full aspect-[4/5] object-cover pointer-events-none" />
           <div class="p-3">
-            <div class="text-xs font-medium text-bone truncate">${escapeHtml(p.title)}</div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="text-xs font-medium text-bone truncate">${escapeHtml(p.title)}</div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onclick="movePortfolioItem(${idx}, ${idx - 1})"
+                  ${idx === 0 ? 'disabled' : ''}
+                  title="Move earlier"
+                  class="px-1.5 py-0.5 rounded bg-obsidian border border-borderSubtle text-[10px] text-muted hover:text-bone hover:border-sand disabled:opacity-30 disabled:pointer-events-none"
+                >←</button>
+                <button
+                  type="button"
+                  onclick="movePortfolioItem(${idx}, ${idx + 1})"
+                  ${idx === total - 1 ? 'disabled' : ''}
+                  title="Move later"
+                  class="px-1.5 py-0.5 rounded bg-obsidian border border-borderSubtle text-[10px] text-muted hover:text-bone hover:border-sand disabled:opacity-30 disabled:pointer-events-none"
+                >→</button>
+              </div>
+            </div>
             <div class="text-[10px] text-muted flex items-center justify-between gap-2">
               <span>${escapeHtml(p.category)}</span>
               ${(p.r2Path || (p.url && p.url.startsWith(MEDIA_DOMAIN_PREFIX))) ? '<span class="text-emerald-400">R2</span>' : ''}
             </div>
           </div>
-          <button onclick="adminDeletePortfolio('${p.id}')" class="absolute top-2 right-2 bg-obsidian/85 hover:bg-rose-600 text-bone text-[10px] px-2 py-1 rounded-lg">Delete</button>
+          <span class="absolute top-2 left-2 bg-obsidian/85 border border-borderSubtle text-sand text-[10px] font-mono px-2 py-0.5 rounded-lg pointer-events-none">⋮⋮ #${idx + 1}</span>
+          <button type="button" onclick="adminDeletePortfolio('${p.id}')" class="absolute top-2 right-2 bg-obsidian/85 hover:bg-rose-600 text-bone text-[10px] px-2 py-1 rounded-lg">Delete</button>
         </div>
       `).join('');
     }

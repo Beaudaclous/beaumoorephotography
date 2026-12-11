@@ -3,8 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beau Moore Photography — Couples, Portraits & Editorial | NSW</title>
-  <meta name="description" content="Unscripted, golden-hour couples, portrait & editorial photography across the Mid North Coast & Sydney, NSW. Digital, 35mm film & aerial." />
+  <title>Beau Moore Photography — Couples, Portraits &amp; Editorial | NSW</title>
+  <meta name="description" content="Unscripted, golden-hour couples, portrait &amp; editorial photography across the Mid North Coast &amp; Sydney, NSW. Digital, 35mm film &amp; aerial." />
+
+  <!-- Open Graph & Social Link Preview Tags -->
+  <meta property="og:title" content="Beau Moore Photography — Couples, Portraits &amp; Editorial | NSW" />
+  <meta property="og:description" content="Unscripted, golden-hour couples, portrait &amp; editorial photography across the Mid North Coast &amp; Sydney, NSW. Digital, 35mm film &amp; aerial." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://beaumoorephotography.com.au" />
+  <meta id="ogImageMeta" property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Beau Moore Photography — Couples, Portraits &amp; Editorial | NSW" />
+  <meta name="twitter:description" content="Unscripted, golden-hour couples, portrait &amp; editorial photography across the Mid North Coast &amp; Sydney, NSW." />
+  <meta id="twitterImageMeta" name="twitter:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" />
 
   <!-- Google Fonts: Cormorant Garamond & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -180,10 +191,11 @@
     <!-- SECTION 1: FULL-BLEED HERO -->
     <section id="hero" class="relative min-h-[88vh] flex items-end sm:items-center overflow-hidden">
       <img
-        src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=85"
+        id="heroCoverImg"
+        src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=2000&amp;q=85"
         onerror="this.src='https://placehold.co/1920x1080/141418/D4A373?text=Beau+Moore+Photography'"
         alt="Golden-hour coastal couple portrait"
-        class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
+        class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01] transition-opacity duration-500"
       />
       <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/65 to-obsidian/30"></div>
       <div class="absolute inset-0 bg-gradient-to-r from-obsidian/80 via-obsidian/35 to-transparent"></div>
@@ -270,6 +282,64 @@
       </div>
     </section>
 
+    <!-- CLIENT WORDS (TESTIMONIALS) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-[11px] tracking-[0.26em] uppercase text-sand mb-2">Client Words</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-light text-bone">Stories From Past Sessions</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-surface border border-borderSubtle rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="text-sand font-serif text-3xl leading-none mb-3">“</div>
+            <p class="text-sm text-bone/90 font-light leading-relaxed italic mb-6">
+              Neither of us had ever been in front of a professional camera before and we were genuinely nervous. Within ten minutes at the V-Wall we forgot the lens was even there — the golden-hour light and 35mm film shots look straight out of a magazine.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-borderSubtle/70 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-medium text-bone">Chloe &amp; Marcus</div>
+              <div class="text-[11px] text-muted">Couples Session · Nambucca Heads, NSW</div>
+            </div>
+            <span class="text-[10px] tracking-[0.18em] uppercase text-sand">Digital + 35mm</span>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-borderSubtle rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="text-sand font-serif text-3xl leading-none mb-3">“</div>
+            <p class="text-sm text-bone/90 font-light leading-relaxed italic mb-6">
+              Beau knew the exact backstreets and harbour lookouts around Barangaroo just before sunset. Having our private proofing gallery ready two days later made picking our favourites effortless, and the final edits were crisp without feeling over-retouched.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-borderSubtle/70 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-medium text-bone">Elena &amp; Daniel</div>
+              <div class="text-[11px] text-muted">Sydney Vacation Gallery · Barangaroo, NSW</div>
+            </div>
+            <span class="text-[10px] tracking-[0.18em] uppercase text-sand">Editorial</span>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-borderSubtle rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="text-sand font-serif text-3xl leading-none mb-3">“</div>
+            <p class="text-sm text-bone/90 font-light leading-relaxed italic mb-6">
+              I booked a lifestyle portrait session because I hated stiff studio headshots. Beau kept the whole walk along the headland super relaxed, and the mix of candid portraits and coastal drone shots completely elevated my personal brand and dating profile.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-borderSubtle/70 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-medium text-bone">Lachlan R.</div>
+              <div class="text-[11px] text-muted">Lifestyle &amp; Aerial · Port Macquarie, NSW</div>
+            </div>
+            <span class="text-[10px] tracking-[0.18em] uppercase text-sand">Portraits + Drone</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- SECTION 2: TRANSPARENT PRICING (AUD) -->
     <section id="pricing" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
       <div class="text-center max-w-2xl mx-auto mb-14">
@@ -280,7 +350,7 @@
         </p>
       </div>
 
-      <!-- 4 Editorial Package Cards -->
+      <!-- Editorial Package Cards -->
       <div id="pricingGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-10"></div>
 
       <!-- Horizontal Add-Ons Bar -->
@@ -368,7 +438,7 @@
                 <select id="bookLocation" class="w-full bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-3 text-sm text-bone focus:outline-none">
                   <option value="Nambucca Heads / Mid North Coast">Nambucca Heads / Mid North Coast</option>
                   <option value="Port Macquarie">Port Macquarie</option>
-                  <option value="Sydney CBD & Harbour">Sydney CBD &amp; Harbour</option>
+                  <option value="Sydney CBD &amp; Harbour">Sydney CBD &amp; Harbour</option>
                 </select>
               </div>
               <div>
@@ -398,7 +468,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-[11px] tracking-[0.16em] uppercase text-muted mb-2">Your Name</label>
-                <input id="bookName" type="text" required placeholder="e.g. Sarah & Tom" class="w-full bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-3 text-sm text-bone placeholder-muted/50 focus:outline-none" />
+                <input id="bookName" type="text" required placeholder="e.g. Sarah &amp; Tom" class="w-full bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-3 text-sm text-bone placeholder-muted/50 focus:outline-none" />
               </div>
               <div>
                 <label class="block text-[11px] tracking-[0.16em] uppercase text-muted mb-2">Email Address</label>
@@ -416,7 +486,7 @@
               <textarea id="bookNotes" rows="3" placeholder="Tell me a little about you two, the vibe you love, or any special occasion..." class="w-full bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-3 text-sm text-bone placeholder-muted/50 focus:outline-none resize-none"></textarea>
             </div>
 
-            <button type="submit" class="w-full bg-sand hover:bg-sandHover text-obsidian font-medium text-xs tracking-[0.2em] uppercase py-4 rounded-xl transition-all">
+            <button id="bookSubmitBtn" type="submit" class="w-full bg-sand hover:bg-sandHover text-obsidian font-medium text-xs tracking-[0.2em] uppercase py-4 rounded-xl transition-all">
               Request Date &amp; Lock In Session
             </button>
           </form>
@@ -456,12 +526,14 @@
       </div>
     </section>
 
-    <!-- FOOTER -->
+    <!-- COMMERCIAL FOOTER -->
     <footer class="border-t border-borderSubtle bg-obsidian py-12">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
-        <div>
+        <div class="text-center sm:text-left">
           <span class="font-serif text-base tracking-[0.2em] text-bone">BEAU MOORE</span>
-          <span class="mx-2 text-borderSubtle">|</span>
+          <span class="mx-2 text-borderSubtle">·</span>
+          <span>ABN 73 964 989 376</span>
+          <span class="mx-2 text-borderSubtle">·</span>
           <span>Mid North Coast &amp; Sydney, NSW</span>
         </div>
         <div class="flex items-center gap-5">
@@ -516,8 +588,8 @@
             <span id="cgStatusBadge" class="text-[10px] tracking-[0.18em] uppercase px-3 py-1 rounded-full border">Proofing Open</span>
           </div>
 
-          <h1 id="cgTitle" class="font-serif text-4xl sm:text-5xl font-light text-bone mb-2">Sarah &amp; Tom — Golden Hour Beach</h1>
-          <p id="cgMeta" class="text-xs sm:text-sm text-muted tracking-wide">12 December 2026 · Nambucca Heads, NSW</p>
+          <h1 id="cgTitle" class="font-serif text-4xl sm:text-5xl font-light text-bone mb-2">Client Gallery</h1>
+          <p id="cgMeta" class="text-xs sm:text-sm text-muted tracking-wide">NSW, Australia</p>
 
           <div class="mt-8 inline-flex bg-obsidian/90 border border-borderSubtle rounded-full p-1 text-xs">
             <button id="cgTabProofs" onclick="switchClientTab('proofs')" class="px-5 py-2 rounded-full font-medium transition-all">
@@ -536,7 +608,7 @@
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="flex-1">
               <div class="flex items-center justify-between text-xs mb-2">
-                <span id="cgProgressLabel" class="font-medium text-bone">0 of 5 favourites included</span>
+                <span id="cgProgressLabel" class="font-medium text-bone">0 of 15 favourites included</span>
                 <div class="flex items-center gap-2">
                   <button id="cgFilterAll" onclick="setClientProofFilter('all')" class="px-3 py-1 rounded-full text-[11px] bg-sand text-obsidian font-medium">All Proofs</button>
                   <button id="cgFilterFavs" onclick="setClientProofFilter('favs')" class="px-3 py-1 rounded-full text-[11px] bg-surface text-muted border border-borderSubtle">My Favourites (0)</button>
@@ -547,7 +619,7 @@
               </div>
               <p id="cgExtraNotice" class="hidden text-[11px] text-amber-300 mt-2"></p>
             </div>
-            <button onclick="submitClientFavourites()" class="bg-sand hover:bg-sandHover text-obsidian font-medium text-xs tracking-[0.16em] uppercase px-6 py-3 rounded-xl transition-all shrink-0">
+            <button id="cgSubmitFavsBtn" onclick="submitClientFavourites()" class="bg-sand hover:bg-sandHover text-obsidian font-medium text-xs tracking-[0.16em] uppercase px-6 py-3 rounded-xl transition-all shrink-0">
               Submit Favourites to Beau
             </button>
           </div>
@@ -555,7 +627,7 @@
           <div id="cgSubmittedBanner" class="hidden mt-4 pt-4 border-t border-borderSubtle flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
             <div class="text-emerald-300 flex items-center gap-2">
               <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-              <span>Your favourites have been sent to Beau! You can still copy your selection summary below for your records.</span>
+              <span>Your favourites have been logged! You can also copy your selection summary below for your records.</span>
             </div>
             <button onclick="copyClientSelectionSummary()" class="bg-surface hover:bg-surfaceHover border border-borderSubtle text-bone px-4 py-2 rounded-lg shrink-0">
               Copy Selection Summary
@@ -609,11 +681,12 @@
         </div>
       </div>
 
-      <!-- Admin 4 Tabs -->
+      <!-- Admin 5 Tabs -->
       <div class="flex flex-wrap gap-2 mb-8">
         <button id="adminTabBtn-galleries" onclick="switchAdminTab('galleries')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-medium tracking-wider uppercase transition-all">Client Galleries</button>
         <button id="adminTabBtn-bookings" onclick="switchAdminTab('bookings')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-medium tracking-wider uppercase transition-all">Bookings</button>
         <button id="adminTabBtn-portfolio" onclick="switchAdminTab('portfolio')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-medium tracking-wider uppercase transition-all">Portfolio</button>
+        <button id="adminTabBtn-packages" onclick="switchAdminTab('packages')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-medium tracking-wider uppercase transition-all">Packages</button>
         <button id="adminTabBtn-settings" onclick="switchAdminTab('settings')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-medium tracking-wider uppercase transition-all">Settings &amp; Cloud Sync</button>
       </div>
 
@@ -622,7 +695,7 @@
         <div class="bg-surface border border-borderSubtle rounded-2xl p-6">
           <h2 class="font-serif text-2xl text-bone mb-4">Create New Client Gallery</h2>
           <form onsubmit="adminCreateGallery(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <input id="newGalClient" type="text" required placeholder="Client Name (e.g. Emma & Liam)" oninput="autoGenerateSlug()" class="bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-2.5 text-sm text-bone focus:outline-none" />
+            <input id="newGalClient" type="text" required placeholder="Client Name (e.g. Emma &amp; Liam)" oninput="autoGenerateSlug()" class="bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-2.5 text-sm text-bone focus:outline-none" />
             <input id="newGalTitle" type="text" required placeholder="Shoot Title (e.g. Sunset at V-Wall)" class="bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-2.5 text-sm text-bone focus:outline-none" />
             <input id="newGalSlug" type="text" required placeholder="URL Slug (e.g. emma-liam)" class="bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-2.5 text-sm text-bone focus:outline-none" />
             <input id="newGalPin" type="text" required maxlength="6" placeholder="4-Digit PIN (e.g. 4821)" class="bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-2.5 text-sm text-bone focus:outline-none" />
@@ -646,6 +719,23 @@
 
       <!-- ADMIN TAB 3: PORTFOLIO MANAGER -->
       <div id="adminPane-portfolio" class="hidden space-y-8">
+        <!-- Hero Cover Manager Card -->
+        <div class="bg-surface border border-borderSubtle rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="flex items-center gap-4 min-w-0">
+            <img id="adminHeroPreviewImg" src="" alt="Hero Cover Preview" class="w-24 h-16 rounded-xl object-cover border border-borderSubtle shrink-0" />
+            <div class="min-w-0">
+              <p class="text-[10px] tracking-[0.22em] uppercase text-sand">Homepage Full-Bleed Cover</p>
+              <h3 class="font-serif text-xl text-bone">Hero Background Image</h3>
+              <p class="text-xs text-muted truncate max-w-md mt-0.5">Click <span class="text-bone">Set as Hero Cover</span> on any portfolio photo below, or paste a custom URL.</p>
+            </div>
+          </div>
+          <div class="flex w-full md:w-auto gap-2">
+            <input id="adminHeroUrlInput" type="url" placeholder="https://media.beaumoorephotography.com.au/..." class="flex-1 md:w-72 bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-3.5 py-2 text-xs text-bone focus:outline-none" />
+            <button type="button" onclick="adminSaveCustomHeroUrl()" class="bg-obsidian hover:bg-surfaceHover border border-sand/40 text-sand text-xs font-medium px-4 py-2 rounded-xl shrink-0">Update Cover</button>
+          </div>
+        </div>
+
+        <!-- Add Photo to Portfolio Card -->
         <div class="bg-surface border border-borderSubtle rounded-2xl p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h2 class="font-serif text-2xl text-bone">Add Photo to Public Portfolio</h2>
@@ -691,7 +781,27 @@
         <div id="adminPortfolioGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
       </div>
 
-      <!-- ADMIN TAB 4: SETTINGS & CLOUD SYNC -->
+      <!-- ADMIN TAB 4: PACKAGES EDITOR -->
+      <div id="adminPane-packages" class="hidden space-y-6">
+        <div class="bg-surface border border-borderSubtle rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-serif text-2xl text-bone">Transparent Packages Editor (AUD)</h2>
+            <p class="text-xs text-muted mt-0.5">Edit pricing, durations, deliverables, or add new packages — updates live on your pricing grid and booking calculator.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="adminAddPackage()" class="bg-sand hover:bg-sandHover text-obsidian font-medium text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl">
+              + Add Package
+            </button>
+            <button type="button" onclick="adminResetPackages()" class="bg-obsidian hover:bg-surfaceHover border border-borderSubtle text-xs text-muted hover:text-bone px-4 py-2.5 rounded-xl">
+              Reset Defaults
+            </button>
+          </div>
+        </div>
+
+        <div id="adminPackagesList" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+      </div>
+
+      <!-- ADMIN TAB 5: SETTINGS & CLOUD SYNC -->
       <div id="adminPane-settings" class="hidden space-y-6 max-w-3xl">
         <!-- Studio PIN & Payments -->
         <div class="bg-surface border border-borderSubtle rounded-2xl p-6 space-y-4">
@@ -715,6 +825,29 @@
           </button>
         </div>
 
+        <!-- Automatic Email Alerts (Formspree / Web3Forms) -->
+        <div class="bg-surface border border-borderSubtle rounded-2xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-serif text-2xl text-bone">Automatic Email Alerts (Bookings &amp; Favourites)</h2>
+            <span id="settingsEmailStatus" class="text-[11px] px-3 py-1 rounded-full bg-obsidian border border-borderSubtle text-muted">Optional</span>
+          </div>
+          <p class="text-xs text-muted leading-relaxed">
+            Paste either a free <strong>Formspree URL</strong> (<span class="font-mono text-bone">https://formspree.io/f/...</span>) or a <strong>Web3Forms Access Key</strong>. Whenever a client submits a booking request or submits their hearted favourites from their phone, you receive an instant email with all details.
+          </p>
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-muted mb-1.5">Formspree Endpoint URL or Web3Forms Access Key</label>
+            <input id="setFormEmailEndpoint" type="text" placeholder="https://formspree.io/f/xxxxxxx  or  xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" class="w-full bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-2.5 text-sm text-bone focus:outline-none" />
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="saveEmailAlertSettings()" class="bg-sand hover:bg-sandHover text-obsidian font-medium text-xs uppercase tracking-[0.14em] px-5 py-2.5 rounded-xl">
+              Save Email Endpoint
+            </button>
+            <button type="button" onclick="sendTestEmailAlert()" class="bg-obsidian hover:bg-surfaceHover border border-borderSubtle text-bone text-xs uppercase tracking-[0.14em] px-5 py-2.5 rounded-xl">
+              Send Test Email
+            </button>
+          </div>
+        </div>
+
         <!-- Cloudflare R2 Photo Storage -->
         <div class="bg-surface border border-sand/40 rounded-2xl p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -722,7 +855,7 @@
             <span id="settingsR2Status" class="text-[11px] px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300">Enter Admin Secret</span>
           </div>
           <p class="text-xs text-muted leading-relaxed">
-            Your Admin Secret is saved strictly in this browser only (never uploaded to GitHub or Supabase). Once verified, every photo upload, deletion, gallery, and setting automatically syncs via <span class="font-mono text-bone">media.beaumoorephotography.com.au</span> to all phones, computers, and public visitors.
+            Your Admin Secret is saved strictly in this browser only (never uploaded to GitHub or Supabase). Once verified, every photo upload, deletion, gallery, package edit, and setting automatically syncs via <span class="font-mono text-bone">media.beaumoorephotography.com.au</span> to all phones, computers, and public visitors.
           </p>
           <div class="grid grid-cols-1 gap-4">
             <div>
@@ -740,6 +873,9 @@
           <div class="flex flex-wrap items-center gap-3">
             <button onclick="saveAndTestR2Settings()" id="btnTestR2" class="bg-sand hover:bg-sandHover text-obsidian font-medium text-xs uppercase tracking-[0.14em] px-5 py-2.5 rounded-xl transition-all">
               Save &amp; Test Upload Key
+            </button>
+            <button type="button" onclick="manualSyncR2Now()" class="bg-obsidian hover:bg-surfaceHover border border-borderSubtle text-bone text-xs uppercase tracking-[0.14em] px-5 py-2.5 rounded-xl transition-all">
+              Sync Now to R2
             </button>
             <span id="r2TestFeedback" class="text-xs text-muted"></span>
           </div>
@@ -793,7 +929,7 @@ create policy "Allow public photo portal sync"
         <div class="bg-surface border border-borderSubtle rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h3 class="font-serif text-xl text-bone">Studio Data Backup</h3>
-            <p class="text-xs text-muted mt-0.5">Export or restore all galleries, bookings, portfolio items, and settings.</p>
+            <p class="text-xs text-muted mt-0.5">Export or restore all galleries, bookings, portfolio items, packages, and settings.</p>
           </div>
           <div class="flex items-center gap-3">
             <button onclick="exportStudioJson()" class="bg-obsidian hover:bg-surfaceHover border border-borderSubtle text-bone text-xs px-4 py-2.5 rounded-xl">Export JSON</button>
@@ -854,7 +990,7 @@ create policy "Allow public photo portal sync"
             <span id="cLBHeartText">Add to Favourites</span>
           </button>
         </div>
-        <input id="cLBNoteInput" type="text" placeholder="Add an edit note for Beau (e.g. Love this in B&W!)..." oninput="updateProofNoteFromLightbox(this.value)" class="w-full bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-3.5 py-2 text-xs text-bone placeholder-muted/50 focus:outline-none" />
+        <input id="cLBNoteInput" type="text" placeholder="Add an edit note for Beau (e.g. Love this in B&amp;W!)..." oninput="updateProofNoteFromLightbox(this.value)" class="w-full bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-3.5 py-2 text-xs text-bone placeholder-muted/50 focus:outline-none" />
       </div>
     </div>
   </div>
@@ -899,8 +1035,9 @@ create policy "Allow public photo portal sync"
     const DEFAULT_R2_WORKER_URL = 'https://beaumoore-upload.beaus-c2f.workers.dev';
     const MEDIA_DOMAIN_PREFIX = 'https://media.beaumoorephotography.com.au/';
     const PUBLIC_SITE_DATA_URL = 'https://media.beaumoorephotography.com.au/site-data.json';
+    const DEFAULT_HERO_URL = 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=85';
 
-    const PACKAGES = [
+    const DEFAULT_PACKAGES = [
       {
         id: 'mini',
         name: 'Golden-Hour Mini Session',
@@ -978,6 +1115,8 @@ create policy "Allow public photo portal sync"
     let state = {
       updatedAt: 0,
       hasCustomPortfolio: false,
+      heroUrl: DEFAULT_HERO_URL,
+      packages: JSON.parse(JSON.stringify(DEFAULT_PACKAGES)),
       portfolio: [],
       galleries: [],
       bookings: [],
@@ -985,6 +1124,7 @@ create policy "Allow public photo portal sync"
         adminPin: '5362',
         calUrl: '',
         stripeUrl: '',
+        formEmailEndpoint: '',
         supabaseUrl: '',
         supabaseKey: '',
         r2WorkerUrl: DEFAULT_R2_WORKER_URL,
@@ -1001,6 +1141,7 @@ create policy "Allow public photo portal sync"
     let activeProofLightboxIdx = 0;
     let activeAdminTab = 'galleries';
     let managingGalleryId = null;
+    let bulkSelectedPhotoIds = { proofs: new Set(), finals: new Set() };
     let isAdminUnlocked = false;
     let supaClient = null;
     let hasLoadedInitialLocalState = false;
@@ -1026,6 +1167,10 @@ create policy "Allow public photo portal sync"
           const parsed = JSON.parse(raw);
           state.updatedAt = Number(parsed.updatedAt) || 0;
           state.hasCustomPortfolio = Boolean(parsed.hasCustomPortfolio);
+          state.heroUrl = (typeof parsed.heroUrl === 'string' && parsed.heroUrl.trim()) ? parsed.heroUrl.trim() : DEFAULT_HERO_URL;
+          state.packages = (Array.isArray(parsed.packages) && parsed.packages.length)
+            ? parsed.packages
+            : JSON.parse(JSON.stringify(DEFAULT_PACKAGES));
 
           if (Array.isArray(parsed.portfolio)) {
             if (state.hasCustomPortfolio) {
@@ -1044,6 +1189,8 @@ create policy "Allow public photo portal sync"
           hasLoadedInitialLocalState = false;
           state.updatedAt = 0;
           state.hasCustomPortfolio = false;
+          state.heroUrl = DEFAULT_HERO_URL;
+          state.packages = JSON.parse(JSON.stringify(DEFAULT_PACKAGES));
           state.portfolio = [...DEFAULT_PORTFOLIO];
           state.galleries = [];
           state.bookings = [];
@@ -1052,6 +1199,8 @@ create policy "Allow public photo portal sync"
         hasLoadedInitialLocalState = false;
         state.updatedAt = 0;
         state.hasCustomPortfolio = false;
+        state.heroUrl = DEFAULT_HERO_URL;
+        state.packages = JSON.parse(JSON.stringify(DEFAULT_PACKAGES));
         state.portfolio = [...DEFAULT_PORTFOLIO];
         state.galleries = [];
       }
@@ -1090,12 +1239,15 @@ create policy "Allow public photo portal sync"
       return {
         updatedAt: state.updatedAt || Date.now(),
         hasCustomPortfolio: Boolean(state.hasCustomPortfolio),
+        heroUrl: (state.heroUrl || DEFAULT_HERO_URL).trim(),
+        packages: Array.isArray(state.packages) && state.packages.length ? state.packages : DEFAULT_PACKAGES,
         portfolio: Array.isArray(state.portfolio) ? state.portfolio : [],
         galleries: Array.isArray(state.galleries) ? state.galleries : [],
         bookings: Array.isArray(state.bookings) ? state.bookings : [],
         publicSettings: {
           calUrl: (state.settings.calUrl || '').trim(),
-          stripeUrl: (state.settings.stripeUrl || '').trim()
+          stripeUrl: (state.settings.stripeUrl || '').trim(),
+          formEmailEndpoint: (state.settings.formEmailEndpoint || '').trim()
         }
       };
     }
@@ -1176,6 +1328,12 @@ create policy "Allow public photo portal sync"
         state.updatedAt = remoteUpdatedAt || Date.now();
         state.hasCustomPortfolio = Boolean(remote.hasCustomPortfolio);
 
+        if (typeof remote.heroUrl === 'string' && remote.heroUrl.trim()) {
+          state.heroUrl = remote.heroUrl.trim();
+        }
+        if (Array.isArray(remote.packages) && remote.packages.length) {
+          state.packages = remote.packages;
+        }
         if (Array.isArray(remote.portfolio)) {
           if (state.hasCustomPortfolio) {
             state.portfolio = remote.portfolio;
@@ -1196,10 +1354,15 @@ create policy "Allow public photo portal sync"
           if (typeof remote.publicSettings.stripeUrl === 'string') {
             state.settings.stripeUrl = remote.publicSettings.stripeUrl;
           }
+          if (typeof remote.publicSettings.formEmailEndpoint === 'string') {
+            state.settings.formEmailEndpoint = remote.publicSettings.formEmailEndpoint;
+          }
         }
 
         persistLocalState();
+        applyHeroUrl();
         renderPortfolio();
+        renderPricing();
         initBookingMode();
         if (activeClientGalleryId) {
           renderClientGallery();
@@ -1213,6 +1376,50 @@ create policy "Allow public photo portal sync"
         return true;
       } catch (err) {
         return false;
+      }
+    }
+
+    // -------------------- AUTOMATIC EMAIL ALERTS (FORMSPREE / WEB3FORMS) --------------------
+    async function dispatchEmailAlert(subject, payloadFields) {
+      const endpoint = (state.settings.formEmailEndpoint || '').trim();
+      if (!endpoint) return { sent: false, reason: 'not_configured' };
+
+      try {
+        if (endpoint.startsWith('http://') || endpoint.startsWith('https://')) {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              _subject: subject,
+              subject,
+              ...payloadFields
+            })
+          });
+          return { sent: res.ok };
+        } else {
+          // Treat non-URL string as Web3Forms Access Key
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              access_key: endpoint,
+              subject,
+              from_name: 'Beau Moore Photography Website',
+              ...payloadFields
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          return { sent: Boolean(res.ok && data.success !== false) };
+        }
+      } catch (err) {
+        console.warn('Email dispatch error:', err);
+        return { sent: false, reason: 'network_error' };
       }
     }
 
@@ -1470,6 +1677,21 @@ create policy "Allow public photo portal sync"
       }
     }
 
+    async function manualSyncR2Now() {
+      if (!isR2Configured()) {
+        showToast('Enter your Cloudflare ADMIN_SECRET first.', true);
+        return;
+      }
+      try {
+        state.updatedAt = Date.now();
+        persistLocalState();
+        await publishSiteDataToR2();
+        showToast('Published latest site-data.json to Cloudflare R2!');
+      } catch (err) {
+        showToast(err.message || 'R2 sync failed', true);
+      }
+    }
+
     // -------------------- NAVIGATION & ROUTING --------------------
     function toggleMobileMenu() {
       document.getElementById('mobileMenu').classList.toggle('hidden');
@@ -1495,14 +1717,33 @@ create policy "Allow public photo portal sync"
     function checkUrlDeepLink() {
       const params = new URLSearchParams(window.location.search);
       const slug = params.get('gallery');
+      const pin = params.get('pin');
       if (slug) {
         switchMainView('client');
-        document.getElementById('clientSlugInput').value = slug.trim().toLowerCase();
-        setTimeout(() => document.getElementById('clientPinInput').focus(), 150);
+        const cleanSlug = slug.trim().toLowerCase();
+        document.getElementById('clientSlugInput').value = cleanSlug;
+        if (pin && pin.trim()) {
+          document.getElementById('clientPinInput').value = pin.trim();
+          setTimeout(() => openClientGallery(cleanSlug, pin.trim(), false), 80);
+        } else {
+          setTimeout(() => document.getElementById('clientPinInput').focus(), 150);
+        }
       }
     }
 
-    // -------------------- SECTION 1: PORTFOLIO & FAQ --------------------
+    // -------------------- SECTION 1: HERO, PORTFOLIO & FAQ --------------------
+    function applyHeroUrl() {
+      const url = (state.heroUrl || DEFAULT_HERO_URL).trim();
+      const heroImg = document.getElementById('heroCoverImg');
+      if (heroImg && heroImg.src !== url) {
+        heroImg.src = url;
+      }
+      const ogMeta = document.getElementById('ogImageMeta');
+      const twMeta = document.getElementById('twitterImageMeta');
+      if (ogMeta) ogMeta.setAttribute('content', url);
+      if (twMeta) twMeta.setAttribute('content', url);
+    }
+
     function renderPortfolio() {
       const categories = ['All', 'Couples', 'Portraits', '35mm Film', 'Coastal Aerial'];
       document.getElementById('portfolioFilters').innerHTML = categories.map(cat => `
@@ -1598,22 +1839,27 @@ create policy "Allow public photo portal sync"
     }
 
     // -------------------- SECTION 2: PRICING --------------------
+    function getActivePackages() {
+      return (Array.isArray(state.packages) && state.packages.length) ? state.packages : DEFAULT_PACKAGES;
+    }
+
     function renderPricing() {
-      document.getElementById('pricingGrid').innerHTML = PACKAGES.map(pkg => `
+      const pkgs = getActivePackages();
+      document.getElementById('pricingGrid').innerHTML = pkgs.map(pkg => `
         <div class="relative bg-surface border ${pkg.popular ? 'border-sand/70 shadow-lg shadow-sand/5' : 'border-borderSubtle'} rounded-2xl p-6 flex flex-col justify-between">
           ${pkg.popular ? '<span class="absolute -top-3 left-6 bg-sand text-obsidian text-[10px] font-semibold tracking-[0.18em] uppercase px-3 py-1 rounded-full">Most Popular</span>' : ''}
           <div>
-            <p class="text-[11px] tracking-[0.18em] uppercase text-sand mb-1">${pkg.duration}</p>
-            <h3 class="font-serif text-2xl text-bone leading-snug mb-3">${pkg.name}</h3>
+            <p class="text-[11px] tracking-[0.18em] uppercase text-sand mb-1">${escapeHtml(pkg.duration)}</p>
+            <h3 class="font-serif text-2xl text-bone leading-snug mb-3">${escapeHtml(pkg.name)}</h3>
             <div class="flex items-baseline gap-1 mb-5 pb-5 border-b border-borderSubtle">
-              <span class="font-serif text-4xl text-bone">$${pkg.price}</span>
+              <span class="font-serif text-4xl text-bone">$${Number(pkg.price) || 0}</span>
               <span class="text-xs text-muted uppercase">AUD</span>
             </div>
             <ul class="space-y-2.5 text-xs text-muted mb-7">
-              ${pkg.deliverables.map(d => `<li class="flex items-start gap-2"><span class="text-sand mt-0.5">·</span><span>${d}</span></li>`).join('')}
+              ${(pkg.deliverables || []).map(d => `<li class="flex items-start gap-2"><span class="text-sand mt-0.5">·</span><span>${escapeHtml(d)}</span></li>`).join('')}
             </ul>
           </div>
-          <button onclick="selectPackageAndBook('${pkg.id}')" class="w-full py-3 rounded-xl text-xs tracking-[0.18em] uppercase font-medium transition-all ${
+          <button onclick="selectPackageAndBook('${escapeHtml(pkg.id)}')" class="w-full py-3 rounded-xl text-xs tracking-[0.18em] uppercase font-medium transition-all ${
             pkg.popular
               ? 'bg-sand hover:bg-sandHover text-obsidian'
               : 'bg-obsidian hover:bg-surfaceHover text-bone border border-borderSubtle hover:border-sand/50'
@@ -1623,10 +1869,17 @@ create policy "Allow public photo portal sync"
         </div>
       `).join('');
 
-      document.getElementById('bookPackage').innerHTML = PACKAGES.map(p =>
-        `<option value="${p.id}">${p.name} — $${p.price} AUD</option>`
+      const selectEl = document.getElementById('bookPackage');
+      const prevVal = selectEl.value;
+      selectEl.innerHTML = pkgs.map(p =>
+        `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} — $${Number(p.price) || 0} AUD</option>`
       ).join('');
-      document.getElementById('bookPackage').value = 'full';
+      if (pkgs.some(p => p.id === prevVal)) {
+        selectEl.value = prevVal;
+      } else {
+        const popularPkg = pkgs.find(p => p.popular) || pkgs[0];
+        if (popularPkg) selectEl.value = popularPkg.id;
+      }
       updateBookingSummary();
     }
 
@@ -1659,15 +1912,17 @@ create policy "Allow public photo portal sync"
     }
 
     function updateBookingSummary() {
+      const pkgs = getActivePackages();
       const pkgId = document.getElementById('bookPackage').value;
-      const pkg = PACKAGES.find(p => p.id === pkgId) || PACKAGES[1];
-      const selectedAddons = Array.from(document.querySelectorAll('.book-addon:checked')).map(cb => ADDONS[cb.value]);
+      const pkg = pkgs.find(p => p.id === pkgId) || pkgs[0];
+      if (!pkg) return;
 
-      let total = pkg.price;
-      const lines = [`<div class="flex justify-between"><span class="text-bone">${pkg.name}</span><span class="text-bone">$${pkg.price}</span></div>`];
+      const selectedAddons = Array.from(document.querySelectorAll('.book-addon:checked')).map(cb => ADDONS[cb.value]);
+      let total = Number(pkg.price) || 0;
+      const lines = [`<div class="flex justify-between"><span class="text-bone">${escapeHtml(pkg.name)}</span><span class="text-bone">$${total}</span></div>`];
       selectedAddons.forEach(a => {
         total += a.price;
-        lines.push(`<div class="flex justify-between text-muted"><span>+ ${a.name}</span><span>$${a.price}</span></div>`);
+        lines.push(`<div class="flex justify-between text-muted"><span>+ ${escapeHtml(a.name)}</span><span>$${a.price}</span></div>`);
       });
 
       const deposit = Math.ceil(total / 2);
@@ -1677,14 +1932,20 @@ create policy "Allow public photo portal sync"
       document.getElementById('summaryDeposit').textContent = `$${deposit}`;
     }
 
-    function handleBookingSubmit(e) {
+    async function handleBookingSubmit(e) {
       e.preventDefault();
+      const pkgs = getActivePackages();
       const pkgId = document.getElementById('bookPackage').value;
-      const pkg = PACKAGES.find(p => p.id === pkgId) || PACKAGES[1];
+      const pkg = pkgs.find(p => p.id === pkgId) || pkgs[0];
       const selectedAddons = Array.from(document.querySelectorAll('.book-addon:checked')).map(cb => ADDONS[cb.value]);
-      const total = pkg.price + selectedAddons.reduce((s, a) => s + a.price, 0);
+      const basePrice = Number(pkg?.price) || 0;
+      const total = basePrice + selectedAddons.reduce((s, a) => s + a.price, 0);
       const deposit = Math.ceil(total / 2);
       const win = document.querySelector('input[name="bookWindow"]:checked')?.value || 'Sunset';
+
+      const submitBtn = document.getElementById('bookSubmitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting Request...';
 
       const booking = {
         id: 'bk_' + Date.now(),
@@ -1692,8 +1953,8 @@ create policy "Allow public photo portal sync"
         clientName: document.getElementById('bookName').value.trim(),
         email: document.getElementById('bookEmail').value.trim(),
         instagram: document.getElementById('bookInstagram').value.trim(),
-        packageId: pkg.id,
-        packageName: pkg.name,
+        packageId: pkg?.id || 'custom',
+        packageName: pkg?.name || 'Photography Session',
         addons: selectedAddons.map(a => a.name),
         location: document.getElementById('bookLocation').value,
         date: document.getElementById('bookDate').value,
@@ -1706,6 +1967,20 @@ create policy "Allow public photo portal sync"
 
       state.bookings.unshift(booking);
       saveState();
+
+      await dispatchEmailAlert(`New Photography Booking: ${booking.clientName} (${booking.packageName})`, {
+        client_name: booking.clientName,
+        client_email: booking.email,
+        instagram: booking.instagram || 'Not provided',
+        package: booking.packageName,
+        add_ons: booking.addons.length ? booking.addons.join(', ') : 'None',
+        location: booking.location,
+        preferred_date: booking.date,
+        golden_hour_window: booking.window,
+        total_aud: `$${booking.total} AUD`,
+        deposit_due_aud: `$${booking.deposit} AUD`,
+        notes: booking.notes || 'None'
+      });
 
       const confirmBox = document.getElementById('bookingConfirmationBox');
       document.getElementById('bookingConfirmText').textContent =
@@ -1722,6 +1997,9 @@ create policy "Allow public photo portal sync"
       document.getElementById('bookingForm').reset();
       document.getElementById('bookPackage').value = pkgId;
       updateBookingSummary();
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Request Date & Lock In Session';
     }
 
     // -------------------- SECTION 4: CLIENT GALLERY PORTAL --------------------
@@ -1770,7 +2048,7 @@ create policy "Allow public photo portal sync"
 
       document.getElementById('cgTitle').textContent = gal.title;
       document.getElementById('cgMeta').textContent = `${gal.date || 'Upcoming'} · ${gal.location}`;
-      document.getElementById('cgCoverImg').src = (gal.proofs[0]?.url || gal.finals[0]?.url || '');
+      document.getElementById('cgCoverImg').src = (gal.proofs[0]?.url || gal.finals[0]?.url || state.heroUrl || DEFAULT_HERO_URL);
 
       const badge = document.getElementById('cgStatusBadge');
       badge.textContent = gal.status;
@@ -1923,7 +2201,7 @@ create policy "Allow public photo portal sync"
       saveState();
     }
 
-    function submitClientFavourites() {
+    async function submitClientFavourites() {
       const gal = getActiveClientGallery();
       if (!gal) return;
       const favs = gal.proofs.filter(p => p.favourite);
@@ -1931,10 +2209,31 @@ create policy "Allow public photo portal sync"
         showToast('Tap the heart on at least one photo before submitting.', true);
         return;
       }
+      const btn = document.getElementById('cgSubmitFavsBtn');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+
       gal.status = 'Favourites Submitted';
       saveState();
+
+      const lightroomList = favs.map(p => p.filename).join(', ');
+      const notesList = favs
+        .map(p => `- ${p.filename}${p.note ? ` (Edit Note: ${p.note})` : ''}`)
+        .join('\n');
+
+      await dispatchEmailAlert(`Client Favourites Submitted: ${gal.title} (${favs.length}/${gal.selectionLimit})`, {
+        client_name: gal.clientName,
+        gallery_title: gal.title,
+        gallery_slug: gal.slug,
+        selected_count: `${favs.length} of ${gal.selectionLimit} included`,
+        lightroom_filter_filenames: lightroomList,
+        detailed_selections: notesList
+      });
+
       renderClientGallery();
       showToast(`Submitted ${favs.length} favourites to Beau!`);
+      btn.disabled = false;
+      btn.textContent = 'Submit Favourites to Beau';
     }
 
     function copyClientSelectionSummary() {
@@ -2082,7 +2381,7 @@ create policy "Allow public photo portal sync"
 
     function switchAdminTab(tab) {
       activeAdminTab = tab;
-      ['galleries', 'bookings', 'portfolio', 'settings'].forEach(t => {
+      ['galleries', 'bookings', 'portfolio', 'packages', 'settings'].forEach(t => {
         document.getElementById(`adminPane-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`adminTabBtn-${t}`);
         btn.className = `admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-medium tracking-wider uppercase transition-all ${
@@ -2097,6 +2396,7 @@ create policy "Allow public photo portal sync"
       if (activeAdminTab === 'galleries') renderAdminGalleries();
       if (activeAdminTab === 'bookings') renderAdminBookings();
       if (activeAdminTab === 'portfolio') renderAdminPortfolio();
+      if (activeAdminTab === 'packages') renderAdminPackages();
       if (activeAdminTab === 'settings') renderAdminSettings();
     }
 
@@ -2130,32 +2430,39 @@ create policy "Allow public photo portal sync"
       saveState();
       e.target.reset();
       managingGalleryId = gal.id;
+      bulkSelectedPhotoIds = { proofs: new Set(), finals: new Set() };
       renderAdminGalleries();
       showToast(`Gallery "${gal.title}" created!`);
     }
 
     function renderAdminGalleries() {
-      document.getElementById('adminGalleriesList').innerHTML = state.galleries.map(g => {
-        const favCount = g.proofs.filter(p => p.favourite).length;
-        return `
-          <div class="bg-surface border ${managingGalleryId === g.id ? 'border-sand' : 'border-borderSubtle'} rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div>
-              <div class="flex flex-wrap items-center gap-2.5 mb-1">
-                <h3 class="font-serif text-2xl text-bone">${escapeHtml(g.title)}</h3>
-                <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-obsidian border border-borderSubtle text-sand">${escapeHtml(g.status)}</span>
+      const listEl = document.getElementById('adminGalleriesList');
+      if (!state.galleries.length) {
+        listEl.innerHTML = `<div class="bg-surface border border-borderSubtle rounded-2xl p-8 text-center text-xs text-muted">No client galleries created yet. Use the form above to create your first client proofing gallery.</div>`;
+      } else {
+        listEl.innerHTML = state.galleries.map(g => {
+          const favCount = g.proofs.filter(p => p.favourite).length;
+          return `
+            <div class="bg-surface border ${managingGalleryId === g.id ? 'border-sand' : 'border-borderSubtle'} rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5 mb-1">
+                  <h3 class="font-serif text-2xl text-bone">${escapeHtml(g.title)}</h3>
+                  <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-obsidian border border-borderSubtle text-sand">${escapeHtml(g.status)}</span>
+                </div>
+                <p class="text-xs text-muted">
+                  Slug: <span class="font-mono text-bone">${escapeHtml(g.slug)}</span> · PIN: <span class="font-mono text-bone">${escapeHtml(g.pin)}</span> · ${g.proofs.length} proofs · <span class="text-sand">${favCount}/${g.selectionLimit} favourites</span> · ${g.finals.length} finals
+                </p>
               </div>
-              <p class="text-xs text-muted">
-                Slug: <span class="font-mono text-bone">${escapeHtml(g.slug)}</span> · PIN: <span class="font-mono text-bone">${escapeHtml(g.pin)}</span> · ${g.proofs.length} proofs · <span class="text-sand">${favCount}/${g.selectionLimit} favourites</span> · ${g.finals.length} finals
-              </p>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="copyClientLinkDm('${g.id}')" class="bg-obsidian hover:bg-surfaceHover border border-borderSubtle text-bone text-xs px-3.5 py-2 rounded-xl">Copy Link &amp; DM</button>
+                <button onclick="copyClientAutoUnlockLink('${g.id}')" class="bg-obsidian hover:bg-surfaceHover border border-sand/40 text-sand text-xs px-3.5 py-2 rounded-xl">Copy 1-Tap Link</button>
+                <button onclick="previewGalleryAsClient('${g.id}')" class="bg-obsidian hover:bg-surfaceHover border border-borderSubtle text-muted hover:text-bone text-xs px-3.5 py-2 rounded-xl">Open as Client</button>
+                <button onclick="openGalleryManager('${g.id}')" class="bg-sand hover:bg-sandHover text-obsidian font-medium text-xs px-4 py-2 rounded-xl">Manage Gallery</button>
+              </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button onclick="copyClientLinkDm('${g.id}')" class="bg-obsidian hover:bg-surfaceHover border border-borderSubtle text-bone text-xs px-3.5 py-2 rounded-xl">Copy Link &amp; DM</button>
-              <button onclick="previewGalleryAsClient('${g.id}')" class="bg-obsidian hover:bg-surfaceHover border border-borderSubtle text-muted hover:text-bone text-xs px-3.5 py-2 rounded-xl">Open as Client</button>
-              <button onclick="openGalleryManager('${g.id}')" class="bg-sand hover:bg-sandHover text-obsidian font-medium text-xs px-4 py-2 rounded-xl">Manage Gallery</button>
-            </div>
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
+      }
 
       renderGalleryManager();
     }
@@ -2168,6 +2475,13 @@ create policy "Allow public photo portal sync"
       copyText(dm, 'Client link & DM copied!');
     }
 
+    function copyClientAutoUnlockLink(galId) {
+      const g = state.galleries.find(x => x.id === galId);
+      if (!g) return;
+      const base = window.location.href.split('?')[0];
+      copyText(`${base}?gallery=${g.slug}&pin=${g.pin}`, '1-Tap auto-unlock link copied!');
+    }
+
     function previewGalleryAsClient(galId) {
       const g = state.galleries.find(x => x.id === galId);
       if (!g) return;
@@ -2177,10 +2491,49 @@ create policy "Allow public photo portal sync"
 
     function openGalleryManager(galId) {
       managingGalleryId = managingGalleryId === galId ? null : galId;
+      bulkSelectedPhotoIds = { proofs: new Set(), finals: new Set() };
       renderAdminGalleries();
       if (managingGalleryId) {
         document.getElementById('adminGalleryManager').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
+    }
+
+    function toggleBulkSelectPhoto(target, photoId) {
+      const set = bulkSelectedPhotoIds[target];
+      if (!set) return;
+      if (set.has(photoId)) set.delete(photoId);
+      else set.add(photoId);
+      renderGalleryManager();
+    }
+
+    function bulkSelectAllPhotos(galId, target) {
+      const g = state.galleries.find(x => x.id === galId);
+      if (!g) return;
+      bulkSelectedPhotoIds[target] = new Set((g[target] || []).map(p => p.id));
+      renderGalleryManager();
+    }
+
+    function bulkClearPhotoSelection(target) {
+      bulkSelectedPhotoIds[target].clear();
+      renderGalleryManager();
+    }
+
+    async function bulkDeleteSelectedPhotos(galId, target) {
+      const g = state.galleries.find(x => x.id === galId);
+      const selectedSet = bulkSelectedPhotoIds[target];
+      if (!g || !selectedSet || !selectedSet.size) return;
+
+      const toDelete = (g[target] || []).filter(p => selectedSet.has(p.id));
+      if (isR2Configured()) {
+        for (const item of toDelete) {
+          await deleteFromR2(item);
+        }
+      }
+      g[target] = (g[target] || []).filter(p => !selectedSet.has(p.id));
+      selectedSet.clear();
+      saveState();
+      renderAdminGalleries();
+      showToast(`Deleted ${toDelete.length} selected photo(s)`);
     }
 
     function renderGalleryManager() {
@@ -2195,6 +2548,8 @@ create policy "Allow public photo portal sync"
       const favs = g.proofs.filter(p => p.favourite);
       const statuses = ['Proofing Open', 'Favourites Submitted', 'Editing in Progress', 'Finals Ready'];
       const r2Ready = isR2Configured();
+      const selProofsCount = bulkSelectedPhotoIds.proofs.size;
+      const selFinalsCount = bulkSelectedPhotoIds.finals.size;
 
       panel.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-borderSubtle pb-5">
@@ -2245,27 +2600,49 @@ create policy "Allow public photo portal sync"
         <!-- Upload Proofs -->
         <div>
           <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-            <h4 class="text-sm font-medium text-bone">Proofing Photos (${g.proofs.length})</h4>
+            <div class="flex flex-wrap items-center gap-2">
+              <h4 class="text-sm font-medium text-bone">Proofing Photos (${g.proofs.length})</h4>
+              ${g.proofs.length ? `
+                <button type="button" onclick="bulkSelectAllPhotos('${g.id}', 'proofs')" class="text-[10px] px-2.5 py-1 rounded-lg bg-obsidian border border-borderSubtle text-muted hover:text-bone">Select All</button>
+                ${selProofsCount ? `
+                  <button type="button" onclick="bulkClearPhotoSelection('proofs')" class="text-[10px] px-2.5 py-1 rounded-lg bg-obsidian border border-borderSubtle text-muted hover:text-bone">Clear (${selProofsCount})</button>
+                  <button type="button" onclick="bulkDeleteSelectedPhotos('${g.id}', 'proofs')" class="text-[10px] px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300">Delete Selected (${selProofsCount})</button>
+                ` : ''}
+              ` : ''}
+            </div>
             <label class="bg-obsidian hover:bg-surfaceHover border border-sand/40 text-sand text-xs px-4 py-2 rounded-xl cursor-pointer">
               ${r2Ready ? '+ Upload Proof Photos to R2 (1400px)' : '+ Upload Proof Photos (Local 1200px)'}
               <input type="file" multiple accept="image/*" onchange="adminUploadGalleryPhotos(event, '${g.id}', 'proofs')" class="hidden" />
             </label>
           </div>
           <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-6 gap-2.5">
-            ${g.proofs.map(p => `
-              <div class="relative group rounded-lg overflow-hidden bg-obsidian border border-borderSubtle aspect-square">
-                <img src="${escapeHtml(p.url)}" class="w-full h-full object-cover" />
-                <button onclick="removeGalleryPhoto('${g.id}', 'proofs', '${p.id}')" class="absolute top-1 right-1 bg-obsidian/85 text-rose-400 text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">✕</button>
-                <div class="absolute bottom-0 inset-x-0 bg-obsidian/80 text-[9px] font-mono text-bone px-1.5 py-0.5 truncate">${escapeHtml(p.filename)}</div>
-              </div>
-            `).join('')}
+            ${g.proofs.map(p => {
+              const checked = bulkSelectedPhotoIds.proofs.has(p.id);
+              return `
+                <div class="relative group rounded-lg overflow-hidden bg-obsidian border ${checked ? 'border-sand ring-2 ring-sand/40' : 'border-borderSubtle'} aspect-square">
+                  <img src="${escapeHtml(p.url)}" class="w-full h-full object-cover" />
+                  <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleBulkSelectPhoto('proofs', '${p.id}')" class="absolute top-1.5 left-1.5 w-3.5 h-3.5 accent-sand cursor-pointer rounded" />
+                  <button onclick="removeGalleryPhoto('${g.id}', 'proofs', '${p.id}')" class="absolute top-1 right-1 bg-obsidian/85 text-rose-400 text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">✕</button>
+                  <div class="absolute bottom-0 inset-x-0 bg-obsidian/80 text-[9px] font-mono text-bone px-1.5 py-0.5 truncate">${escapeHtml(p.filename)}</div>
+                </div>
+              `;
+            }).join('')}
           </div>
         </div>
 
         <!-- Upload Finals & External Archive URL -->
         <div class="border-t border-borderSubtle pt-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-            <h4 class="text-sm font-medium text-bone">Edited Finals (${g.finals.length})</h4>
+            <div class="flex flex-wrap items-center gap-2">
+              <h4 class="text-sm font-medium text-bone">Edited Finals (${g.finals.length})</h4>
+              ${g.finals.length ? `
+                <button type="button" onclick="bulkSelectAllPhotos('${g.id}', 'finals')" class="text-[10px] px-2.5 py-1 rounded-lg bg-obsidian border border-borderSubtle text-muted hover:text-bone">Select All</button>
+                ${selFinalsCount ? `
+                  <button type="button" onclick="bulkClearPhotoSelection('finals')" class="text-[10px] px-2.5 py-1 rounded-lg bg-obsidian border border-borderSubtle text-muted hover:text-bone">Clear (${selFinalsCount})</button>
+                  <button type="button" onclick="bulkDeleteSelectedPhotos('${g.id}', 'finals')" class="text-[10px] px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300">Delete Selected (${selFinalsCount})</button>
+                ` : ''}
+              ` : ''}
+            </div>
             <label class="bg-sand hover:bg-sandHover text-obsidian font-medium text-xs px-4 py-2 rounded-xl cursor-pointer">
               ${r2Ready ? '+ Upload Full-Res Finals to R2' : '+ Upload Edited Finals (Local 2400px)'}
               <input type="file" multiple accept="image/*" onchange="adminUploadGalleryPhotos(event, '${g.id}', 'finals')" class="hidden" />
@@ -2276,13 +2653,17 @@ create policy "Allow public photo portal sync"
             <input type="url" value="${escapeHtml(g.externalArchiveUrl || '')}" onchange="updateGalleryExternalUrl('${g.id}', this.value)" placeholder="https://drive.google.com/... or R2 link" class="w-full bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-2.5 text-xs text-bone focus:outline-none" />
           </div>
           <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-6 gap-2.5">
-            ${g.finals.map(f => `
-              <div class="relative group rounded-lg overflow-hidden bg-obsidian border border-borderSubtle aspect-square">
-                <img src="${escapeHtml(f.url)}" class="w-full h-full object-cover" />
-                <button onclick="removeGalleryPhoto('${g.id}', 'finals', '${f.id}')" class="absolute top-1 right-1 bg-obsidian/85 text-rose-400 text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">✕</button>
-                <div class="absolute bottom-0 inset-x-0 bg-obsidian/80 text-[9px] font-mono text-bone px-1.5 py-0.5 truncate">${escapeHtml(f.filename)}</div>
-              </div>
-            `).join('')}
+            ${g.finals.map(f => {
+              const checked = bulkSelectedPhotoIds.finals.has(f.id);
+              return `
+                <div class="relative group rounded-lg overflow-hidden bg-obsidian border ${checked ? 'border-sand ring-2 ring-sand/40' : 'border-borderSubtle'} aspect-square">
+                  <img src="${escapeHtml(f.url)}" class="w-full h-full object-cover" />
+                  <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleBulkSelectPhoto('finals', '${f.id}')" class="absolute top-1.5 left-1.5 w-3.5 h-3.5 accent-sand cursor-pointer rounded" />
+                  <button onclick="removeGalleryPhoto('${g.id}', 'finals', '${f.id}')" class="absolute top-1 right-1 bg-obsidian/85 text-rose-400 text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">✕</button>
+                  <div class="absolute bottom-0 inset-x-0 bg-obsidian/80 text-[9px] font-mono text-bone px-1.5 py-0.5 truncate">${escapeHtml(f.filename)}</div>
+                </div>
+              `;
+            }).join('')}
           </div>
         </div>
       `;
@@ -2396,6 +2777,7 @@ create policy "Allow public photo portal sync"
       const item = g[target].find(p => p.id === photoId);
       if (item) await deleteFromR2(item);
       g[target] = g[target].filter(p => p.id !== photoId);
+      bulkSelectedPhotoIds[target]?.delete(photoId);
       saveState();
       renderAdminGalleries();
       showToast('Photo removed');
@@ -2429,6 +2811,9 @@ create policy "Allow public photo portal sync"
             <button onclick="createGalleryFromBooking('${b.id}')" class="bg-sand hover:bg-sandHover text-obsidian font-medium text-xs px-4 py-2 rounded-xl">
               + Create Client Gallery
             </button>
+            <button onclick="deleteBooking('${b.id}')" class="bg-obsidian hover:bg-rose-500/15 border border-borderSubtle hover:border-rose-500/35 text-xs text-muted hover:text-rose-300 px-3 py-2 rounded-xl">
+              Delete
+            </button>
           </div>
         </div>
       `).join('');
@@ -2441,6 +2826,13 @@ create policy "Allow public photo portal sync"
       saveState();
       renderAdminBookings();
       showToast(`Booking marked ${status}`);
+    }
+
+    function deleteBooking(id) {
+      state.bookings = state.bookings.filter(b => b.id !== id);
+      saveState();
+      renderAdminBookings();
+      showToast('Booking removed');
     }
 
     function createGalleryFromBooking(id) {
@@ -2469,7 +2861,26 @@ create policy "Allow public photo portal sync"
       showToast(`Gallery created! PIN: ${pin}`);
     }
 
-    // -------------------- ADMIN TAB 3: PORTFOLIO MANAGER --------------------
+    // -------------------- ADMIN TAB 3: PORTFOLIO & HERO MANAGER --------------------
+    function adminSetHeroUrl(url) {
+      const clean = String(url || '').trim();
+      if (!clean) return;
+      state.heroUrl = clean;
+      saveState();
+      applyHeroUrl();
+      renderAdminPortfolio();
+      showToast(isR2Configured() ? 'Hero cover updated & synced across all devices' : 'Hero cover updated');
+    }
+
+    function adminSaveCustomHeroUrl() {
+      const val = document.getElementById('adminHeroUrlInput').value.trim();
+      if (!val) {
+        showToast('Paste an image URL first.', true);
+        return;
+      }
+      adminSetHeroUrl(val);
+    }
+
     function movePortfolioItem(fromIdx, toIdx) {
       if (
         fromIdx === null ||
@@ -2530,7 +2941,7 @@ create policy "Allow public photo portal sync"
       }
     }
 
-    function handlePortfolioDragEnd(e) {
+    function handlePortfolioDragEnd() {
       draggedPortfolioIdx = null;
       document.querySelectorAll('.portfolio-sort-card').forEach(el => {
         el.classList.remove('opacity-45', 'scale-[0.98]', 'border-sand', 'ring-2', 'ring-sand/50');
@@ -2583,56 +2994,75 @@ create policy "Allow public photo portal sync"
 
     function renderAdminPortfolio() {
       updateR2StatusUI();
+      const heroPreview = document.getElementById('adminHeroPreviewImg');
+      const heroInput = document.getElementById('adminHeroUrlInput');
+      if (heroPreview) heroPreview.src = state.heroUrl || DEFAULT_HERO_URL;
+      if (heroInput) heroInput.value = state.heroUrl || DEFAULT_HERO_URL;
+
       const grid = document.getElementById('adminPortfolioGrid');
       if (!state.portfolio.length) {
         grid.innerHTML = `<div class="col-span-full bg-surface border border-borderSubtle rounded-2xl p-10 text-center text-xs text-muted">No portfolio photos currently displayed. Upload new photos above or click <strong>Restore Demo Photos</strong>.</div>`;
         return;
       }
       const total = state.portfolio.length;
-      grid.innerHTML = state.portfolio.map((p, idx) => `
-        <div
-          data-idx="${idx}"
-          draggable="true"
-          ondragstart="handlePortfolioDragStart(event, ${idx})"
-          ondragover="handlePortfolioDragOver(event, ${idx})"
-          ondragleave="handlePortfolioDragLeave(event)"
-          ondrop="handlePortfolioDrop(event, ${idx})"
-          ondragend="handlePortfolioDragEnd(event)"
-          ontouchstart="handlePortfolioTouchStart(event, ${idx})"
-          ontouchmove="handlePortfolioTouchMove(event)"
-          ontouchend="handlePortfolioTouchEnd()"
-          class="portfolio-sort-card relative group bg-surface border border-borderSubtle rounded-xl overflow-hidden cursor-grab active:cursor-grabbing select-none transition-all"
-        >
-          <img src="${escapeHtml(p.url)}" draggable="false" class="w-full aspect-[4/5] object-cover pointer-events-none" />
-          <div class="p-3">
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <div class="text-xs font-medium text-bone truncate">${escapeHtml(p.title)}</div>
-              <div class="flex items-center gap-1 shrink-0">
-                <button
-                  type="button"
-                  onclick="movePortfolioItem(${idx}, ${idx - 1})"
-                  ${idx === 0 ? 'disabled' : ''}
-                  title="Move earlier"
-                  class="px-1.5 py-0.5 rounded bg-obsidian border border-borderSubtle text-[10px] text-muted hover:text-bone hover:border-sand disabled:opacity-30 disabled:pointer-events-none"
-                >←</button>
-                <button
-                  type="button"
-                  onclick="movePortfolioItem(${idx}, ${idx + 1})"
-                  ${idx === total - 1 ? 'disabled' : ''}
-                  title="Move later"
-                  class="px-1.5 py-0.5 rounded bg-obsidian border border-borderSubtle text-[10px] text-muted hover:text-bone hover:border-sand disabled:opacity-30 disabled:pointer-events-none"
-                >→</button>
+      grid.innerHTML = state.portfolio.map((p, idx) => {
+        const isHero = state.heroUrl === p.url;
+        return `
+          <div
+            data-idx="${idx}"
+            draggable="true"
+            ondragstart="handlePortfolioDragStart(event, ${idx})"
+            ondragover="handlePortfolioDragOver(event, ${idx})"
+            ondragleave="handlePortfolioDragLeave(event)"
+            ondrop="handlePortfolioDrop(event, ${idx})"
+            ondragend="handlePortfolioDragEnd()"
+            ontouchstart="handlePortfolioTouchStart(event, ${idx})"
+            ontouchmove="handlePortfolioTouchMove(event)"
+            ontouchend="handlePortfolioTouchEnd()"
+            class="portfolio-sort-card relative group bg-surface border ${isHero ? 'border-sand/70' : 'border-borderSubtle'} rounded-xl overflow-hidden cursor-grab active:cursor-grabbing select-none transition-all flex flex-col justify-between"
+          >
+            <img src="${escapeHtml(p.url)}" draggable="false" class="w-full aspect-[4/5] object-cover pointer-events-none" />
+            <div class="p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-medium text-bone truncate">${escapeHtml(p.title)}</div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onclick="movePortfolioItem(${idx}, ${idx - 1})"
+                    ${idx === 0 ? 'disabled' : ''}
+                    title="Move earlier"
+                    class="px-1.5 py-0.5 rounded bg-obsidian border border-borderSubtle text-[10px] text-muted hover:text-bone hover:border-sand disabled:opacity-30 disabled:pointer-events-none"
+                  >←</button>
+                  <button
+                    type="button"
+                    onclick="movePortfolioItem(${idx}, ${idx + 1})"
+                    ${idx === total - 1 ? 'disabled' : ''}
+                    title="Move later"
+                    class="px-1.5 py-0.5 rounded bg-obsidian border border-borderSubtle text-[10px] text-muted hover:text-bone hover:border-sand disabled:opacity-30 disabled:pointer-events-none"
+                  >→</button>
+                </div>
               </div>
+              <div class="text-[10px] text-muted flex items-center justify-between gap-2">
+                <span>${escapeHtml(p.category)}</span>
+                ${(p.r2Path || (p.url && p.url.startsWith(MEDIA_DOMAIN_PREFIX))) ? '<span class="text-emerald-400">R2</span>' : ''}
+              </div>
+              <button
+                type="button"
+                onclick="adminSetHeroUrl('${escapeHtml(p.url)}')"
+                class="w-full py-1.5 rounded-lg text-[10px] uppercase tracking-wider border transition-colors ${
+                  isHero
+                    ? 'bg-sand/15 border-sand/50 text-sand font-medium'
+                    : 'bg-obsidian hover:bg-surfaceHover border-borderSubtle text-muted hover:text-bone'
+                }"
+              >
+                ${isHero ? '★ Current Hero Cover' : 'Set as Hero Cover'}
+              </button>
             </div>
-            <div class="text-[10px] text-muted flex items-center justify-between gap-2">
-              <span>${escapeHtml(p.category)}</span>
-              ${(p.r2Path || (p.url && p.url.startsWith(MEDIA_DOMAIN_PREFIX))) ? '<span class="text-emerald-400">R2</span>' : ''}
-            </div>
+            <span class="absolute top-2 left-2 bg-obsidian/85 border border-borderSubtle text-sand text-[10px] font-mono px-2 py-0.5 rounded-lg pointer-events-none">⋮⋮ #${idx + 1}</span>
+            <button type="button" onclick="adminDeletePortfolio('${p.id}')" class="absolute top-2 right-2 bg-obsidian/85 hover:bg-rose-600 text-bone text-[10px] px-2 py-1 rounded-lg">Delete</button>
           </div>
-          <span class="absolute top-2 left-2 bg-obsidian/85 border border-borderSubtle text-sand text-[10px] font-mono px-2 py-0.5 rounded-lg pointer-events-none">⋮⋮ #${idx + 1}</span>
-          <button type="button" onclick="adminDeletePortfolio('${p.id}')" class="absolute top-2 right-2 bg-obsidian/85 hover:bg-rose-600 text-bone text-[10px] px-2 py-1 rounded-lg">Delete</button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function adminAddPortfolioUrl() {
@@ -2752,15 +3182,123 @@ create policy "Allow public photo portal sync"
       showToast('Demo portfolio photos restored');
     }
 
-    // -------------------- ADMIN TAB 4: SETTINGS & SUPABASE SYNC --------------------
+    // -------------------- ADMIN TAB 4: PACKAGES MANAGER --------------------
+    function renderAdminPackages() {
+      const pkgs = getActivePackages();
+      document.getElementById('adminPackagesList').innerHTML = pkgs.map((pkg, idx) => `
+        <div class="bg-surface border ${pkg.popular ? 'border-sand/60' : 'border-borderSubtle'} rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[11px] uppercase tracking-[0.2em] text-sand">Package #${idx + 1}</span>
+            <div class="flex items-center gap-3">
+              <label class="flex items-center gap-1.5 text-xs text-muted cursor-pointer">
+                <input type="checkbox" ${pkg.popular ? 'checked' : ''} onchange="adminUpdatePackageField(${idx}, 'popular', this.checked)" class="accent-sand rounded" />
+                <span>Most Popular Badge</span>
+              </label>
+              ${pkgs.length > 1 ? `<button type="button" onclick="adminDeletePackage(${idx})" class="text-xs text-rose-400 hover:underline">Remove</button>` : ''}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Package Name</label>
+              <input type="text" value="${escapeHtml(pkg.name)}" onchange="adminUpdatePackageField(${idx}, 'name', this.value)" class="w-full bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-3.5 py-2 text-sm text-bone focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Price (AUD)</label>
+              <input type="number" min="0" value="${Number(pkg.price) || 0}" onchange="adminUpdatePackageField(${idx}, 'price', Number(this.value))" class="w-full bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-3.5 py-2 text-sm text-bone focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Duration / Subtitle</label>
+            <input type="text" value="${escapeHtml(pkg.duration)}" onchange="adminUpdatePackageField(${idx}, 'duration', this.value)" class="w-full bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-3.5 py-2 text-xs text-bone focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Deliverables (one bullet per line)</label>
+            <textarea rows="4" onchange="adminUpdatePackageDeliverables(${idx}, this.value)" class="w-full bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-3.5 py-2 text-xs text-bone focus:outline-none resize-none">${escapeHtml((pkg.deliverables || []).join('\n'))}</textarea>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function adminUpdatePackageField(idx, field, val) {
+      const pkgs = getActivePackages();
+      if (!pkgs[idx]) return;
+      pkgs[idx][field] = val;
+      state.packages = pkgs;
+      saveState();
+      renderPricing();
+      renderAdminPackages();
+      showToast('Package updated');
+    }
+
+    function adminUpdatePackageDeliverables(idx, text) {
+      const pkgs = getActivePackages();
+      if (!pkgs[idx]) return;
+      pkgs[idx].deliverables = text.split('\n').map(l => l.trim()).filter(Boolean);
+      state.packages = pkgs;
+      saveState();
+      renderPricing();
+      showToast('Deliverables updated');
+    }
+
+    function adminAddPackage() {
+      const pkgs = getActivePackages();
+      pkgs.push({
+        id: 'pkg_' + Date.now(),
+        name: 'Custom Editorial Session',
+        price: 350,
+        popular: false,
+        duration: '60 Minutes',
+        deliverables: ['30+ edited high-res images', 'Private online proofing gallery', '7-day turnaround']
+      });
+      state.packages = pkgs;
+      saveState();
+      renderPricing();
+      renderAdminPackages();
+      showToast('New package added');
+    }
+
+    function adminResetPackages() {
+      state.packages = JSON.parse(JSON.stringify(DEFAULT_PACKAGES));
+      saveState();
+      renderPricing();
+      renderAdminPackages();
+      showToast('Default packages restored');
+    }
+
+    function adminDeletePackage(idx) {
+      const pkgs = getActivePackages();
+      if (pkgs.length <= 1) return;
+      pkgs.splice(idx, 1);
+      state.packages = pkgs;
+      saveState();
+      renderPricing();
+      renderAdminPackages();
+      showToast('Package removed');
+    }
+
+    // -------------------- ADMIN TAB 5: SETTINGS & CLOUD SYNC --------------------
     function renderAdminSettings() {
       document.getElementById('setAdminPin').value = state.settings.adminPin || '5362';
       document.getElementById('setStripeUrl').value = state.settings.stripeUrl || '';
       document.getElementById('setCalUrl').value = state.settings.calUrl || '';
+      document.getElementById('setFormEmailEndpoint').value = state.settings.formEmailEndpoint || '';
       document.getElementById('setR2WorkerUrl').value = state.settings.r2WorkerUrl || DEFAULT_R2_WORKER_URL;
       document.getElementById('setR2AdminSecret').value = state.settings.r2AdminSecret || '';
       document.getElementById('setSupaUrl').value = state.settings.supabaseUrl || '';
       document.getElementById('setSupaKey').value = state.settings.supabaseKey || '';
+
+      const emailStatus = document.getElementById('settingsEmailStatus');
+      if (emailStatus) {
+        const hasEmail = Boolean(state.settings.formEmailEndpoint && state.settings.formEmailEndpoint.trim());
+        emailStatus.textContent = hasEmail ? 'Active' : 'Optional';
+        emailStatus.className = hasEmail
+          ? 'text-[11px] px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300'
+          : 'text-[11px] px-3 py-1 rounded-full bg-obsidian border border-borderSubtle text-muted';
+      }
+
       updateR2StatusUI();
     }
 
@@ -2772,6 +3310,32 @@ create policy "Allow public photo portal sync"
       saveState();
       initBookingMode();
       showToast('Studio settings saved');
+    }
+
+    function saveEmailAlertSettings() {
+      state.settings.formEmailEndpoint = document.getElementById('setFormEmailEndpoint').value.trim();
+      saveState();
+      renderAdminSettings();
+      showToast(state.settings.formEmailEndpoint ? 'Email alert endpoint saved!' : 'Email alert endpoint cleared');
+    }
+
+    async function sendTestEmailAlert() {
+      state.settings.formEmailEndpoint = document.getElementById('setFormEmailEndpoint').value.trim();
+      if (!state.settings.formEmailEndpoint) {
+        showToast('Paste your Formspree URL or Web3Forms Access Key first.', true);
+        return;
+      }
+      saveState();
+      renderAdminSettings();
+      showToast('Sending test email...');
+      const res = await dispatchEmailAlert('Test Alert — Beau Moore Photography Website', {
+        message: 'Your website booking and client gallery email alerts are wired up and working!'
+      });
+      if (res.sent) {
+        showToast('Test email sent! Check your inbox.');
+      } else {
+        showToast('Could not send test email — check your Formspree URL or Web3Forms key.', true);
+      }
     }
 
     function initSupabase() {
@@ -2811,6 +3375,12 @@ create policy "Allow public photo portal sync"
           if (data?.data && Object.keys(data.data).length) {
             state.galleries = data.data.galleries || state.galleries;
             state.bookings = data.data.bookings || state.bookings;
+            if (typeof data.data.heroUrl === 'string' && data.data.heroUrl.trim()) {
+              state.heroUrl = data.data.heroUrl.trim();
+            }
+            if (Array.isArray(data.data.packages) && data.data.packages.length) {
+              state.packages = data.data.packages;
+            }
             if (typeof data.data.hasCustomPortfolio === 'boolean') {
               state.hasCustomPortfolio = data.data.hasCustomPortfolio;
             }
@@ -2818,11 +3388,15 @@ create policy "Allow public photo portal sync"
               state.portfolio = data.data.portfolio;
             }
             persistLocalState();
+            applyHeroUrl();
             renderPortfolio();
+            renderPricing();
             if (isAdminUnlocked) renderAdminWorkspace();
           }
         }
         const payload = {
+          heroUrl: state.heroUrl,
+          packages: state.packages,
           hasCustomPortfolio: state.hasCustomPortfolio,
           portfolio: state.portfolio,
           galleries: state.galleries,
@@ -2857,6 +3431,12 @@ create policy "Allow public photo portal sync"
       reader.onload = (ev) => {
         try {
           const parsed = JSON.parse(ev.target.result);
+          if (typeof parsed.heroUrl === 'string' && parsed.heroUrl.trim()) {
+            state.heroUrl = parsed.heroUrl.trim();
+          }
+          if (Array.isArray(parsed.packages) && parsed.packages.length) {
+            state.packages = parsed.packages;
+          }
           if (typeof parsed.hasCustomPortfolio === 'boolean') {
             state.hasCustomPortfolio = parsed.hasCustomPortfolio;
           } else if (Array.isArray(parsed.portfolio)) {
@@ -2871,7 +3451,9 @@ create policy "Allow public photo portal sync"
             if (!state.settings.r2AdminSecret && currentSecret) state.settings.r2AdminSecret = currentSecret;
           }
           saveState();
+          applyHeroUrl();
           renderPortfolio();
+          renderPricing();
           renderAdminWorkspace();
           initBookingMode();
           showToast('Backup restored!');
@@ -2905,6 +3487,7 @@ create policy "Allow public photo portal sync"
     // -------------------- BOOTSTRAP --------------------
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
+      applyHeroUrl();
       renderPortfolio();
       renderFaqs();
       renderPricing();

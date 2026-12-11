@@ -606,7 +606,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
           <button id="adminR2Badge" onclick="switchAdminTab('settings')" class="text-[11px] px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 transition-colors">
-            R2 Uploads: Set Key
+            Set R2 Key to Sync Devices
           </button>
           <span id="adminCloudBadge" class="text-[11px] px-3 py-1.5 rounded-full bg-surface border border-borderSubtle text-muted">Local Storage</span>
           <button onclick="lockAdmin()" class="text-xs px-4 py-2 rounded-xl bg-surface hover:bg-surfaceHover border border-borderSubtle text-muted hover:text-bone transition-colors">
@@ -655,11 +655,19 @@
         <div class="bg-surface border border-borderSubtle rounded-2xl p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h2 class="font-serif text-2xl text-bone">Add Photo to Public Portfolio</h2>
-            <span id="portfolioR2Pill" class="text-[11px] px-3 py-1 rounded-full bg-obsidian border border-borderSubtle text-muted">Cloudflare R2</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="portfolioR2Pill" class="text-[11px] px-3 py-1 rounded-full bg-obsidian border border-borderSubtle text-muted">Cloudflare R2</span>
+              <button type="button" onclick="adminClearAllPortfolio()" class="text-[11px] px-3 py-1 rounded-lg bg-obsidian hover:bg-rose-500/15 border border-rose-500/35 text-rose-300 transition-colors">
+                Clear All Photos
+              </button>
+              <button type="button" onclick="adminRestoreDemoPortfolio()" class="text-[11px] px-3 py-1 rounded-lg bg-obsidian hover:bg-surfaceHover border border-borderSubtle text-muted hover:text-bone transition-colors">
+                Restore Demo Photos
+              </button>
+            </div>
           </div>
 
           <button id="portfolioR2Notice" onclick="switchAdminTab('settings')" class="hidden w-full mb-4 text-left bg-amber-500/10 hover:bg-amber-500/15 border border-amber-500/35 rounded-xl px-4 py-3 text-xs text-amber-200 transition-colors">
-            <strong>Cloudflare R2 Admin Secret not set yet</strong> — click here to paste it in <strong>Settings &amp; Cloud Sync</strong> so uploaded photos host live on <code>media.beaumoorephotography.com.au</code>.
+            <strong>Cloudflare R2 Admin Secret not set yet</strong> — click here to paste it in <strong>Settings &amp; Cloud Sync</strong> so uploaded photos and deletions sync globally across every phone, computer, and visitor.
           </button>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
@@ -719,7 +727,7 @@
             <span id="settingsR2Status" class="text-[11px] px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300">Enter Admin Secret</span>
           </div>
           <p class="text-xs text-muted leading-relaxed">
-            Your Admin Secret is saved strictly in this browser only (never uploaded to GitHub or Supabase). Once verified, every photo uploaded in <strong>Portfolio</strong> or <strong>Client Galleries</strong> goes straight to <span class="font-mono text-bone">media.beaumoorephotography.com.au</span>.
+            Your Admin Secret is saved strictly in this browser only (never uploaded to GitHub or Supabase). Once verified, every photo upload, deletion, gallery, and setting automatically syncs via <span class="font-mono text-bone">media.beaumoorephotography.com.au</span> to all phones, computers, and public visitors.
           </p>
           <div class="grid grid-cols-1 gap-4">
             <div>
@@ -895,6 +903,7 @@ create policy "Allow public photo portal sync"
     const SYNC_ROW_ID = 'beau_moore_photography';
     const DEFAULT_R2_WORKER_URL = 'https://beaumoore-upload.beaus-c2f.workers.dev';
     const MEDIA_DOMAIN_PREFIX = 'https://media.beaumoorephotography.com.au/';
+    const PUBLIC_SITE_DATA_URL = 'https://media.beaumoorephotography.com.au/site-data.json';
 
     const PACKAGES = [
       {
@@ -1000,6 +1009,8 @@ create policy "Allow public photo portal sync"
 
     // -------------------- STATE MANAGEMENT --------------------
     let state = {
+      updatedAt: 0,
+      hasCustomPortfolio: false,
       portfolio: [],
       galleries: [],
       bookings: [],
@@ -1025,22 +1036,47 @@ create policy "Allow public photo portal sync"
     let managingGalleryId = null;
     let isAdminUnlocked = false;
     let supaClient = null;
+    let hasLoadedInitialLocalState = false;
+
+    // Coalesced R2 site-data.json publishing queue
+    let r2PublishInFlight = false;
+    let r2PublishQueued = false;
+    let r2PublishWaiters = [];
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
+          hasLoadedInitialLocalState = true;
           const parsed = JSON.parse(raw);
-          state.portfolio = Array.isArray(parsed.portfolio) && parsed.portfolio.length ? parsed.portfolio : [...DEFAULT_PORTFOLIO];
-          state.galleries = Array.isArray(parsed.galleries) && parsed.galleries.length ? parsed.galleries : JSON.parse(JSON.stringify(DEFAULT_GALLERIES));
+          state.updatedAt = Number(parsed.updatedAt) || 0;
+          state.hasCustomPortfolio = Boolean(parsed.hasCustomPortfolio);
+
+          if (Array.isArray(parsed.portfolio)) {
+            if (state.hasCustomPortfolio) {
+              state.portfolio = parsed.portfolio;
+            } else {
+              state.portfolio = parsed.portfolio.length ? parsed.portfolio : [...DEFAULT_PORTFOLIO];
+            }
+          } else {
+            state.portfolio = [...DEFAULT_PORTFOLIO];
+          }
+
+          state.galleries = Array.isArray(parsed.galleries) ? parsed.galleries : JSON.parse(JSON.stringify(DEFAULT_GALLERIES));
           state.bookings = Array.isArray(parsed.bookings) ? parsed.bookings : [];
           state.settings = { ...state.settings, ...(parsed.settings || {}) };
         } else {
+          hasLoadedInitialLocalState = false;
+          state.updatedAt = 0;
+          state.hasCustomPortfolio = false;
           state.portfolio = [...DEFAULT_PORTFOLIO];
           state.galleries = JSON.parse(JSON.stringify(DEFAULT_GALLERIES));
           state.bookings = [];
         }
       } catch (e) {
+        hasLoadedInitialLocalState = false;
+        state.updatedAt = 0;
+        state.hasCustomPortfolio = false;
         state.portfolio = [...DEFAULT_PORTFOLIO];
         state.galleries = JSON.parse(JSON.stringify(DEFAULT_GALLERIES));
       }
@@ -1049,14 +1085,159 @@ create policy "Allow public photo portal sync"
       }
     }
 
-    function saveState(pushCloud = true) {
+    function persistLocalState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        hasLoadedInitialLocalState = true;
       } catch (err) {
         showToast('Browser storage limit reached! Paste your Cloudflare R2 Admin Secret in Settings so photos store in R2.', true);
       }
-      if (pushCloud && supaClient) {
-        syncWithSupabase(false, true);
+    }
+
+    function saveState(pushCloud = true) {
+      if (pushCloud) {
+        state.updatedAt = Date.now();
+      }
+      persistLocalState();
+
+      if (pushCloud) {
+        if (isR2Configured()) {
+          publishSiteDataToR2().catch(() => {});
+        }
+        if (supaClient) {
+          syncWithSupabase(false, true);
+        }
+      }
+    }
+
+    // -------------------- GLOBAL R2 SITE-DATA.JSON SYNC --------------------
+    function buildPublicSiteDataPayload() {
+      return {
+        updatedAt: state.updatedAt || Date.now(),
+        hasCustomPortfolio: Boolean(state.hasCustomPortfolio),
+        portfolio: Array.isArray(state.portfolio) ? state.portfolio : [],
+        galleries: Array.isArray(state.galleries) ? state.galleries : [],
+        bookings: Array.isArray(state.bookings) ? state.bookings : [],
+        publicSettings: {
+          calUrl: (state.settings.calUrl || '').trim(),
+          stripeUrl: (state.settings.stripeUrl || '').trim()
+        }
+      };
+    }
+
+    function publishSiteDataToR2() {
+      if (!isR2Configured()) return Promise.resolve(false);
+      return new Promise((resolve, reject) => {
+        r2PublishWaiters.push({ resolve, reject });
+        if (r2PublishInFlight) {
+          r2PublishQueued = true;
+          return;
+        }
+        flushR2SiteDataQueue();
+      });
+    }
+
+    async function flushR2SiteDataQueue() {
+      if (r2PublishInFlight) return;
+      r2PublishInFlight = true;
+
+      while (true) {
+        r2PublishQueued = false;
+        const batchWaiters = r2PublishWaiters.splice(0, r2PublishWaiters.length);
+        const workerUrl = (state.settings.r2WorkerUrl || DEFAULT_R2_WORKER_URL).trim();
+        const secret = (state.settings.r2AdminSecret || '').trim();
+
+        if (!secret) {
+          batchWaiters.forEach(w => w.resolve(false));
+          break;
+        }
+
+        try {
+          const payload = buildPublicSiteDataPayload();
+          const res = await fetch(workerUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Admin-Secret': secret,
+              'X-File-Path': 'site-data.json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            throw new Error(data.error || `Global sync failed (${res.status})`);
+          }
+          batchWaiters.forEach(w => w.resolve(true));
+        } catch (err) {
+          console.warn('R2 site-data.json publish error:', err);
+          batchWaiters.forEach(w => w.reject(err));
+        }
+
+        if (!r2PublishQueued && r2PublishWaiters.length === 0) {
+          break;
+        }
+      }
+
+      r2PublishInFlight = false;
+    }
+
+    async function fetchRemoteSiteData(silent = true) {
+      try {
+        const res = await fetch(`${PUBLIC_SITE_DATA_URL}?t=${Date.now()}`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+        if (!res.ok) return false;
+        const remote = await res.json();
+        if (!remote || typeof remote !== 'object') return false;
+
+        const remoteUpdatedAt = Number(remote.updatedAt) || 0;
+        const localUpdatedAt = Number(state.updatedAt) || 0;
+        const shouldApply = !hasLoadedInitialLocalState || remoteUpdatedAt > localUpdatedAt;
+
+        if (!shouldApply) return false;
+
+        state.updatedAt = remoteUpdatedAt || Date.now();
+        state.hasCustomPortfolio = Boolean(remote.hasCustomPortfolio);
+
+        if (Array.isArray(remote.portfolio)) {
+          if (state.hasCustomPortfolio) {
+            state.portfolio = remote.portfolio;
+          } else {
+            state.portfolio = remote.portfolio.length ? remote.portfolio : [...DEFAULT_PORTFOLIO];
+          }
+        }
+        if (Array.isArray(remote.galleries)) {
+          state.galleries = remote.galleries;
+        }
+        if (Array.isArray(remote.bookings)) {
+          state.bookings = remote.bookings;
+        }
+        if (remote.publicSettings && typeof remote.publicSettings === 'object') {
+          if (typeof remote.publicSettings.calUrl === 'string') {
+            state.settings.calUrl = remote.publicSettings.calUrl;
+          }
+          if (typeof remote.publicSettings.stripeUrl === 'string') {
+            state.settings.stripeUrl = remote.publicSettings.stripeUrl;
+          }
+        }
+
+        persistLocalState();
+        renderPortfolio();
+        initBookingMode();
+        if (activeClientGalleryId) {
+          renderClientGallery();
+        }
+        if (isAdminUnlocked) {
+          renderAdminWorkspace();
+        }
+        if (!silent) {
+          showToast('Synced latest site updates!');
+        }
+        return true;
+      } catch (err) {
+        return false;
       }
     }
 
@@ -1159,13 +1340,13 @@ create policy "Allow public photo portal sync"
       const portPill = document.getElementById('portfolioR2Pill');
 
       if (headerBadge) {
-        headerBadge.textContent = configured ? 'R2 Uploads Ready' : 'R2 Uploads: Set Key';
+        headerBadge.textContent = configured ? 'Global R2 Sync Active' : 'Set R2 Key to Sync Devices';
         headerBadge.className = configured
           ? 'text-[11px] px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition-colors'
           : 'text-[11px] px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 transition-colors';
       }
       if (settingsBadge) {
-        settingsBadge.textContent = customLabel || (configured ? 'Key Saved' : 'Enter Admin Secret');
+        settingsBadge.textContent = customLabel || (configured ? 'Global Sync Active' : 'Enter Admin Secret');
         settingsBadge.className = configured
           ? 'text-[11px] px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300'
           : 'text-[11px] px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300';
@@ -1174,7 +1355,7 @@ create policy "Allow public photo portal sync"
         portNotice.classList.toggle('hidden', configured);
       }
       if (portPill) {
-        portPill.textContent = configured ? 'Direct to media.beaumoorephotography.com.au' : 'Local Fallback (Set R2 Key)';
+        portPill.textContent = configured ? 'Global Sync: media.beaumoorephotography.com.au' : 'Local Only (Set R2 Key)';
         portPill.className = configured
           ? 'text-[11px] px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300'
           : 'text-[11px] px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300';
@@ -1264,11 +1445,11 @@ create policy "Allow public photo portal sync"
 
       state.settings.r2WorkerUrl = urlInput;
       state.settings.r2AdminSecret = secretInput;
-      saveState(false);
+      persistLocalState();
       updateR2StatusUI();
 
       if (!secretInput) {
-        feedback.textContent = 'Key cleared — paste your ADMIN_SECRET to enable R2 uploads.';
+        feedback.textContent = 'Key cleared — paste your ADMIN_SECRET to enable R2 uploads & global sync.';
         feedback.className = 'text-xs text-amber-300';
         showToast('Cloudflare R2 secret cleared');
         return;
@@ -1276,12 +1457,10 @@ create policy "Allow public photo portal sync"
 
       btn.disabled = true;
       btn.textContent = 'Testing...';
-      feedback.textContent = 'Verifying key with beaumoore-upload...';
+      feedback.textContent = 'Verifying key and syncing site-data.json to Cloudflare R2...';
       feedback.className = 'text-xs text-muted';
 
       try {
-        // Worker validates X-Admin-Secret BEFORE checking X-File-Path:
-        // 401 = wrong secret, 400 Missing X-File-Path = verified valid without creating a file.
         const res = await fetch(urlInput, {
           method: 'POST',
           headers: {
@@ -1294,16 +1473,14 @@ create policy "Allow public photo portal sync"
           feedback.className = 'text-xs text-rose-400';
           updateR2StatusUI('Invalid Secret');
           showToast('Incorrect Cloudflare ADMIN_SECRET', true);
-        } else if (res.status === 400 && String(data.error || '').toLowerCase().includes('x-file-path')) {
-          feedback.textContent = 'Verified! Ready to upload directly to media.beaumoorephotography.com.au.';
+        } else if ((res.status === 400 && String(data.error || '').toLowerCase().includes('x-file-path')) || res.ok) {
+          state.updatedAt = Date.now();
+          persistLocalState();
+          await publishSiteDataToR2();
+          feedback.textContent = 'Verified & synced! All devices and visitors will now see your updates.';
           feedback.className = 'text-xs text-emerald-300';
-          updateR2StatusUI('Verified & Ready');
-          showToast('Cloudflare R2 upload key verified!');
-        } else if (res.ok) {
-          feedback.textContent = 'Connected and ready for uploads!';
-          feedback.className = 'text-xs text-emerald-300';
-          updateR2StatusUI('Verified & Ready');
-          showToast('Cloudflare R2 connected!');
+          updateR2StatusUI('Global Sync Active');
+          showToast('Cloudflare R2 verified & site synced globally!');
         } else {
           feedback.textContent = `Unexpected response (${res.status}): ${data.error || 'Check Worker URL'}`;
           feedback.className = 'text-xs text-amber-300';
@@ -1365,7 +1542,20 @@ create policy "Allow public photo portal sync"
         ? state.portfolio
         : state.portfolio.filter(p => p.category === activePortfolioCategory);
 
-      document.getElementById('portfolioGrid').innerHTML = items.map((item, idx) => `
+      const gridEl = document.getElementById('portfolioGrid');
+      if (!items.length) {
+        gridEl.className = 'w-full';
+        gridEl.innerHTML = `
+          <div class="bg-surface border border-borderSubtle rounded-2xl p-12 text-center">
+            <p class="font-serif text-2xl text-bone mb-2">Portfolio Curating Soon</p>
+            <p class="text-xs text-muted">New selected works will appear here shortly.</p>
+          </div>
+        `;
+        return;
+      }
+
+      gridEl.className = 'editorial-masonry';
+      gridEl.innerHTML = items.map((item, idx) => `
         <div onclick="openPortfolioLightbox(${idx})" class="masonry-item group relative overflow-hidden rounded-xl bg-surface border border-borderSubtle cursor-pointer">
           <img
             src="${escapeHtml(item.url)}"
@@ -2053,7 +2243,7 @@ create policy "Allow public photo portal sync"
 
         ${!r2Ready ? `
           <button onclick="switchAdminTab('settings')" class="w-full text-left bg-amber-500/10 hover:bg-amber-500/15 border border-amber-500/35 rounded-xl px-4 py-3 text-xs text-amber-200 transition-colors">
-            <strong>Cloudflare R2 Key not set yet</strong> — click here to paste your <code>ADMIN_SECRET</code> in <strong>Settings &amp; Cloud Sync</strong> so proofs and full-res finals upload directly to <code>media.beaumoorephotography.com.au</code>.
+            <strong>Cloudflare R2 Key not set yet</strong> — click here to paste your <code>ADMIN_SECRET</code> in <strong>Settings &amp; Cloud Sync</strong> so proofs, full-res finals, and gallery updates sync globally across all devices.
           </button>
         ` : ''}
 
@@ -2313,7 +2503,12 @@ create policy "Allow public photo portal sync"
     // -------------------- ADMIN TAB 3: PORTFOLIO MANAGER --------------------
     function renderAdminPortfolio() {
       updateR2StatusUI();
-      document.getElementById('adminPortfolioGrid').innerHTML = state.portfolio.map(p => `
+      const grid = document.getElementById('adminPortfolioGrid');
+      if (!state.portfolio.length) {
+        grid.innerHTML = `<div class="col-span-full bg-surface border border-borderSubtle rounded-2xl p-10 text-center text-xs text-muted">No portfolio photos currently displayed. Upload new photos above or click <strong>Restore Demo Photos</strong>.</div>`;
+        return;
+      }
+      grid.innerHTML = state.portfolio.map(p => `
         <div class="relative group bg-surface border border-borderSubtle rounded-xl overflow-hidden">
           <img src="${escapeHtml(p.url)}" class="w-full aspect-[4/5] object-cover" />
           <div class="p-3">
@@ -2331,6 +2526,7 @@ create policy "Allow public photo portal sync"
     function adminAddPortfolioUrl() {
       const url = document.getElementById('portAddUrl').value.trim();
       if (!url) return;
+      state.hasCustomPortfolio = true;
       state.portfolio.unshift({
         id: 'p_' + Date.now(),
         title: document.getElementById('portAddTitle').value.trim() || 'Untitled Frame',
@@ -2366,6 +2562,7 @@ create policy "Allow public photo portal sync"
             showToast(`Uploading ${i + 1}/${files.length} to Cloudflare R2...`);
             const blob = await compressImageToBlob(file, 2000, 0.88);
             const uploaded = await uploadBlobToR2(blob, 'portfolio', file.name, true);
+            state.hasCustomPortfolio = true;
             state.portfolio.unshift({
               id: 'p_' + Date.now() + Math.random().toString(36).slice(2, 5),
               title: itemTitle,
@@ -2379,6 +2576,7 @@ create policy "Allow public photo portal sync"
           } else {
             showToast(`Compressing ${i + 1}/${files.length} locally...`);
             const dataUrl = await compressImageFile(file, 1400, 0.82);
+            state.hasCustomPortfolio = true;
             state.portfolio.unshift({
               id: 'p_' + Date.now() + Math.random().toString(36).slice(2, 5),
               title: itemTitle,
@@ -2399,7 +2597,7 @@ create policy "Allow public photo portal sync"
         renderPortfolio();
         renderAdminPortfolio();
         document.getElementById('portAddTitle').value = '';
-        showToast(useR2 ? `Uploaded ${uploadedCount} photo(s) live to Cloudflare R2!` : `Added ${uploadedCount} local photo(s) to portfolio`);
+        showToast(useR2 ? `Uploaded ${uploadedCount} photo(s) live across all devices!` : `Added ${uploadedCount} local photo(s) to portfolio`);
       }
       e.target.value = '';
     }
@@ -2407,11 +2605,39 @@ create policy "Allow public photo portal sync"
     async function adminDeletePortfolio(id) {
       const item = state.portfolio.find(p => p.id === id);
       if (item) await deleteFromR2(item);
+      state.hasCustomPortfolio = true;
       state.portfolio = state.portfolio.filter(p => p.id !== id);
       saveState();
       renderPortfolio();
       renderAdminPortfolio();
-      showToast('Removed from portfolio');
+      showToast(isR2Configured() ? 'Deleted from portfolio & synced across all devices' : 'Removed from local portfolio');
+    }
+
+    async function adminClearAllPortfolio() {
+      if (!state.portfolio.length) {
+        showToast('Portfolio is already empty');
+        return;
+      }
+      if (isR2Configured()) {
+        for (const item of state.portfolio) {
+          await deleteFromR2(item);
+        }
+      }
+      state.hasCustomPortfolio = true;
+      state.portfolio = [];
+      saveState();
+      renderPortfolio();
+      renderAdminPortfolio();
+      showToast(isR2Configured() ? 'Cleared all photos across all devices' : 'Cleared all local photos');
+    }
+
+    function adminRestoreDemoPortfolio() {
+      state.hasCustomPortfolio = false;
+      state.portfolio = [...DEFAULT_PORTFOLIO];
+      saveState();
+      renderPortfolio();
+      renderAdminPortfolio();
+      showToast('Demo portfolio photos restored');
     }
 
     // -------------------- ADMIN TAB 4: SETTINGS & SUPABASE SYNC --------------------
@@ -2456,7 +2682,7 @@ create policy "Allow public photo portal sync"
     async function saveSupabaseSettings() {
       state.settings.supabaseUrl = document.getElementById('setSupaUrl').value.trim();
       state.settings.supabaseKey = document.getElementById('setSupaKey').value.trim();
-      saveState(false);
+      persistLocalState();
       initSupabase();
       await syncWithSupabase(true, false);
     }
@@ -2473,13 +2699,23 @@ create policy "Allow public photo portal sync"
           if (data?.data && Object.keys(data.data).length) {
             state.galleries = data.data.galleries || state.galleries;
             state.bookings = data.data.bookings || state.bookings;
-            state.portfolio = data.data.portfolio || state.portfolio;
-            saveState(false);
+            if (typeof data.data.hasCustomPortfolio === 'boolean') {
+              state.hasCustomPortfolio = data.data.hasCustomPortfolio;
+            }
+            if (Array.isArray(data.data.portfolio)) {
+              state.portfolio = data.data.portfolio;
+            }
+            persistLocalState();
             renderPortfolio();
             if (isAdminUnlocked) renderAdminWorkspace();
           }
         }
-        const payload = { portfolio: state.portfolio, galleries: state.galleries, bookings: state.bookings };
+        const payload = {
+          hasCustomPortfolio: state.hasCustomPortfolio,
+          portfolio: state.portfolio,
+          galleries: state.galleries,
+          bookings: state.bookings
+        };
         const { error: upErr } = await supaClient.from('photo_portal_sync').upsert({ id: SYNC_ROW_ID, data: payload, updated_at: new Date().toISOString() });
         if (upErr) throw upErr;
         if (showFeedback) showToast('Synced with Supabase!');
@@ -2509,6 +2745,11 @@ create policy "Allow public photo portal sync"
       reader.onload = (ev) => {
         try {
           const parsed = JSON.parse(ev.target.result);
+          if (typeof parsed.hasCustomPortfolio === 'boolean') {
+            state.hasCustomPortfolio = parsed.hasCustomPortfolio;
+          } else if (Array.isArray(parsed.portfolio)) {
+            state.hasCustomPortfolio = true;
+          }
           if (parsed.galleries) state.galleries = parsed.galleries;
           if (parsed.portfolio) state.portfolio = parsed.portfolio;
           if (parsed.bookings) state.bookings = parsed.bookings;
@@ -2530,7 +2771,7 @@ create policy "Allow public photo portal sync"
       e.target.value = '';
     }
 
-    // -------------------- KEYBOARD NAVIGATION --------------------
+    // -------------------- KEYBOARD & VISIBILITY SYNC --------------------
     document.addEventListener('keydown', (e) => {
       if (!document.getElementById('portfolioLightbox').classList.contains('hidden')) {
         if (e.key === 'Escape') closePortfolioLightbox();
@@ -2540,6 +2781,12 @@ create policy "Allow public photo portal sync"
         if (e.key === 'Escape') closeProofLightbox();
         if (e.key === 'ArrowLeft' && document.activeElement.tagName !== 'INPUT') stepProofLightbox(-1);
         if (e.key === 'ArrowRight' && document.activeElement.tagName !== 'INPUT') stepProofLightbox(1);
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        fetchRemoteSiteData(true);
       }
     });
 
@@ -2553,6 +2800,7 @@ create policy "Allow public photo portal sync"
       initSupabase();
       updateR2StatusUI();
       checkUrlDeepLink();
+      fetchRemoteSiteData(true);
     });
   </script>
 </body>

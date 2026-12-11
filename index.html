@@ -221,15 +221,11 @@
         </div>
 
         <!-- Category Filter Pills -->
-        <div id="portfolioFilters" class="flex flex-wrap gap-2">
-          <!-- Populated via JS -->
-        </div>
+        <div id="portfolioFilters" class="flex flex-wrap gap-2"></div>
       </div>
 
       <!-- Editorial Masonry Grid -->
-      <div id="portfolioGrid" class="editorial-masonry">
-        <!-- Populated via JS -->
-      </div>
+      <div id="portfolioGrid" class="editorial-masonry"></div>
     </section>
 
     <!-- THE APPROACH & FAQ -->
@@ -269,9 +265,7 @@
             <p class="text-[11px] tracking-[0.26em] uppercase text-sand mb-2">Details</p>
             <h3 class="font-serif text-3xl font-light text-bone">Frequently Asked Questions</h3>
           </div>
-          <div id="faqContainer" class="space-y-3">
-            <!-- Populated via JS -->
-          </div>
+          <div id="faqContainer" class="space-y-3"></div>
         </div>
       </div>
     </section>
@@ -287,9 +281,7 @@
       </div>
 
       <!-- 4 Editorial Package Cards -->
-      <div id="pricingGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
-        <!-- Populated via JS -->
-      </div>
+      <div id="pricingGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-10"></div>
 
       <!-- Horizontal Add-Ons Bar -->
       <div class="bg-surface border border-borderSubtle rounded-2xl p-6 sm:p-7">
@@ -333,7 +325,6 @@
             <p class="text-[11px] tracking-[0.26em] uppercase text-sand mb-2">Reserve Your Date</p>
             <h2 class="font-serif text-4xl sm:text-5xl font-light text-bone">Book a Session</h2>
           </div>
-          <!-- Mode toggle only visible when Cal.com URL is configured -->
           <div id="bookingModeToggleWrap" class="hidden inline-flex bg-surface border border-borderSubtle rounded-full p-1 text-xs">
             <button id="btnModeCal" onclick="setBookingMode('cal')" class="px-4 py-1.5 rounded-full transition-colors">Live Calendar</button>
             <button id="btnModeForm" onclick="setBookingMode('form')" class="px-4 py-1.5 rounded-full transition-colors">Quick Inquiry</button>
@@ -348,15 +339,11 @@
         <!-- Built-in Interactive Booking & Deposit Scheduler -->
         <div id="builtInBookingContainer" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="lg:col-span-7 bg-surface border border-borderSubtle rounded-2xl p-6 sm:p-8 space-y-5">
-            <!-- Package Select -->
             <div>
               <label class="block text-[11px] tracking-[0.16em] uppercase text-muted mb-2">Select Package</label>
-              <select id="bookPackage" onchange="updateBookingSummary()" class="w-full bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-3 text-sm text-bone focus:outline-none">
-                <!-- Populated via JS -->
-              </select>
+              <select id="bookPackage" onchange="updateBookingSummary()" class="w-full bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-3 text-sm text-bone focus:outline-none"></select>
             </div>
 
-            <!-- Add-ons Checkboxes -->
             <div>
               <label class="block text-[11px] tracking-[0.16em] uppercase text-muted mb-2">Optional Add-Ons</label>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -375,7 +362,6 @@
               </div>
             </div>
 
-            <!-- Location & Date/Window -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-[11px] tracking-[0.16em] uppercase text-muted mb-2">Location</label>
@@ -391,7 +377,6 @@
               </div>
             </div>
 
-            <!-- Golden Hour Window -->
             <div>
               <label class="block text-[11px] tracking-[0.16em] uppercase text-muted mb-2">Golden Hour Window</label>
               <div class="grid grid-cols-3 gap-2.5">
@@ -410,7 +395,6 @@
               </div>
             </div>
 
-            <!-- Client Details -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-[11px] tracking-[0.16em] uppercase text-muted mb-2">Your Name</label>
@@ -443,9 +427,7 @@
               <p class="text-[10px] tracking-[0.24em] uppercase text-sand mb-1">Booking Summary</p>
               <h3 id="summaryPackageName" class="font-serif text-2xl text-bone mb-5">Full Couples / Portrait Session</h3>
 
-              <div id="summaryLineItems" class="space-y-2.5 text-sm border-b border-borderSubtle pb-5 mb-5">
-                <!-- Populated via JS -->
-              </div>
+              <div id="summaryLineItems" class="space-y-2.5 text-sm border-b border-borderSubtle pb-5 mb-5"></div>
 
               <div class="flex items-center justify-between text-sm text-muted mb-2">
                 <span>Session Total (AUD)</span>
@@ -460,7 +442,6 @@
                 Remaining 50% balance is due on the day of your shoot. Free weather rescheduling is always included for outdoor coastal sessions.
               </p>
 
-              <!-- Confirmation Box (Hidden until submitted) -->
               <div id="bookingConfirmationBox" class="hidden mt-6 bg-obsidian border border-sand/50 rounded-xl p-5 animate-fade-up">
                 <div class="flex items-center gap-2 text-sand text-xs tracking-[0.14em] uppercase font-medium mb-2">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
@@ -518,7 +499,6 @@
           </button>
         </form>
 
-        <!-- Quick-Fill Demo Pill -->
         <div class="mt-6 pt-6 border-t border-borderSubtle">
           <button onclick="fillDemoGallery()" class="inline-flex items-center gap-2 text-[11px] text-sand hover:text-sandHover bg-sand/10 hover:bg-sand/15 border border-sand/30 px-4 py-2 rounded-full transition-all">
             <span>✨ Try Demo Client Gallery (Sarah &amp; Tom · PIN: 1234)</span>
@@ -529,7 +509,6 @@
 
     <!-- UNLOCKED CLIENT GALLERY WORKSPACE -->
     <div id="clientGalleryWorkspace" class="hidden animate-fade-up">
-      <!-- Full-Width Gallery Cover Header -->
       <div class="relative border-b border-borderSubtle bg-surface overflow-hidden">
         <img id="cgCoverImg" src="" alt="Gallery Cover" class="absolute inset-0 w-full h-full object-cover opacity-25 blur-[2px] scale-105" />
         <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/80 to-obsidian/50"></div>
@@ -546,7 +525,6 @@
           <h1 id="cgTitle" class="font-serif text-4xl sm:text-5xl font-light text-bone mb-2">Sarah &amp; Tom — Golden Hour Beach</h1>
           <p id="cgMeta" class="text-xs sm:text-sm text-muted tracking-wide">12 December 2026 · Nambucca Heads, NSW</p>
 
-          <!-- Two-Tab Switcher -->
           <div class="mt-8 inline-flex bg-obsidian/90 border border-borderSubtle rounded-full p-1 text-xs">
             <button id="cgTabProofs" onclick="switchClientTab('proofs')" class="px-5 py-2 rounded-full font-medium transition-all">
               Select Favourites (Proofing)
@@ -560,7 +538,6 @@
 
       <!-- TAB 1: SELECT FAVOURITES (PROOFING) -->
       <div id="cgProofsPane" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <!-- Sticky Selection Progress Bar -->
         <div class="sticky top-16 sm:top-20 z-30 bg-obsidian/95 backdrop-blur-md border border-borderSubtle rounded-2xl p-4 mb-6 shadow-xl">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="flex-1">
@@ -581,7 +558,6 @@
             </button>
           </div>
 
-          <!-- Submitted Confirmation Banner -->
           <div id="cgSubmittedBanner" class="hidden mt-4 pt-4 border-t border-borderSubtle flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
             <div class="text-emerald-300 flex items-center gap-2">
               <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
@@ -593,10 +569,7 @@
           </div>
         </div>
 
-        <!-- Proofs Grid -->
-        <div id="cgProofsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          <!-- Populated via JS -->
-        </div>
+        <div id="cgProofsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
       </div>
 
       <!-- TAB 2: EDITED FINALS (DOWNLOAD) -->
@@ -617,9 +590,7 @@
           </div>
         </div>
 
-        <div id="cgFinalsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <!-- Populated via JS -->
-        </div>
+        <div id="cgFinalsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
     </div>
   </section>
@@ -633,7 +604,10 @@
           <p class="text-[10px] tracking-[0.26em] uppercase text-sand">Photographer Backstage</p>
           <h1 class="font-serif text-3xl sm:text-4xl font-light text-bone">Studio Admin</h1>
         </div>
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="adminR2Badge" onclick="switchAdminTab('settings')" class="text-[11px] px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 transition-colors">
+            R2 Uploads: Set Key
+          </button>
           <span id="adminCloudBadge" class="text-[11px] px-3 py-1.5 rounded-full bg-surface border border-borderSubtle text-muted">Local Storage</span>
           <button onclick="lockAdmin()" class="text-xs px-4 py-2 rounded-xl bg-surface hover:bg-surfaceHover border border-borderSubtle text-muted hover:text-bone transition-colors">
             Lock &amp; Exit
@@ -651,7 +625,6 @@
 
       <!-- ADMIN TAB 1: CLIENT GALLERIES -->
       <div id="adminPane-galleries" class="space-y-8">
-        <!-- Create New Gallery Card -->
         <div class="bg-surface border border-borderSubtle rounded-2xl p-6">
           <h2 class="font-serif text-2xl text-bone mb-4">Create New Client Gallery</h2>
           <form onsubmit="adminCreateGallery(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -668,28 +641,27 @@
           </form>
         </div>
 
-        <!-- Existing Galleries List -->
-        <div id="adminGalleriesList" class="space-y-4">
-          <!-- Populated via JS -->
-        </div>
-
-        <!-- Manage Single Gallery Detail Drawer/Panel -->
-        <div id="adminGalleryManager" class="hidden bg-surface border border-sand/40 rounded-2xl p-6 sm:p-8 space-y-8 animate-fade-up">
-          <!-- Populated via JS -->
-        </div>
+        <div id="adminGalleriesList" class="space-y-4"></div>
+        <div id="adminGalleryManager" class="hidden bg-surface border border-sand/40 rounded-2xl p-6 sm:p-8 space-y-8 animate-fade-up"></div>
       </div>
 
       <!-- ADMIN TAB 2: BOOKINGS -->
       <div id="adminPane-bookings" class="hidden space-y-4">
-        <div id="adminBookingsList" class="space-y-4">
-          <!-- Populated via JS -->
-        </div>
+        <div id="adminBookingsList" class="space-y-4"></div>
       </div>
 
       <!-- ADMIN TAB 3: PORTFOLIO MANAGER -->
       <div id="adminPane-portfolio" class="hidden space-y-8">
         <div class="bg-surface border border-borderSubtle rounded-2xl p-6">
-          <h2 class="font-serif text-2xl text-bone mb-4">Add Photo to Public Portfolio</h2>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h2 class="font-serif text-2xl text-bone">Add Photo to Public Portfolio</h2>
+            <span id="portfolioR2Pill" class="text-[11px] px-3 py-1 rounded-full bg-obsidian border border-borderSubtle text-muted">Cloudflare R2</span>
+          </div>
+
+          <button id="portfolioR2Notice" onclick="switchAdminTab('settings')" class="hidden w-full mb-4 text-left bg-amber-500/10 hover:bg-amber-500/15 border border-amber-500/35 rounded-xl px-4 py-3 text-xs text-amber-200 transition-colors">
+            <strong>Cloudflare R2 Admin Secret not set yet</strong> — click here to paste it in <strong>Settings &amp; Cloud Sync</strong> so uploaded photos host live on <code>media.beaumoorephotography.com.au</code>.
+          </button>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
             <input id="portAddTitle" type="text" placeholder="Photo Title" class="bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-2.5 text-sm text-bone focus:outline-none" />
             <input id="portAddLocation" type="text" placeholder="Location (e.g. Nambucca Heads)" class="bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-2.5 text-sm text-bone focus:outline-none" />
@@ -706,16 +678,14 @@
               <input id="portAddUrl" type="url" placeholder="Paste Image URL (https://...)" class="flex-1 bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-2.5 text-sm text-bone focus:outline-none" />
               <button onclick="adminAddPortfolioUrl()" class="bg-sand hover:bg-sandHover text-obsidian font-medium text-xs uppercase tracking-wider px-5 rounded-xl shrink-0">Add URL</button>
             </div>
-            <label class="flex items-center justify-center gap-2 bg-obsidian hover:bg-surfaceHover border border-dashed border-borderSubtle hover:border-sand rounded-xl px-4 py-2.5 text-xs text-muted hover:text-bone cursor-pointer transition-all">
-              <span>Or Upload Compressed Image File</span>
-              <input type="file" accept="image/*" onchange="adminUploadPortfolioFile(event)" class="hidden" />
+            <label class="flex items-center justify-center gap-2 bg-obsidian hover:bg-surfaceHover border border-dashed border-sand/50 hover:border-sand rounded-xl px-4 py-2.5 text-xs text-sand hover:text-sandHover font-medium cursor-pointer transition-all">
+              <span>+ Upload Photo(s) to Site (Cloudflare R2)</span>
+              <input type="file" multiple accept="image/*" onchange="adminUploadPortfolioFile(event)" class="hidden" />
             </label>
           </div>
         </div>
 
-        <div id="adminPortfolioGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          <!-- Populated via JS -->
-        </div>
+        <div id="adminPortfolioGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
       </div>
 
       <!-- ADMIN TAB 4: SETTINGS & CLOUD SYNC -->
@@ -742,6 +712,36 @@
           </button>
         </div>
 
+        <!-- Cloudflare R2 Photo Storage -->
+        <div class="bg-surface border border-sand/40 rounded-2xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-serif text-2xl text-bone">Cloudflare R2 Photo Storage</h2>
+            <span id="settingsR2Status" class="text-[11px] px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300">Enter Admin Secret</span>
+          </div>
+          <p class="text-xs text-muted leading-relaxed">
+            Your Admin Secret is saved strictly in this browser only (never uploaded to GitHub or Supabase). Once verified, every photo uploaded in <strong>Portfolio</strong> or <strong>Client Galleries</strong> goes straight to <span class="font-mono text-bone">media.beaumoorephotography.com.au</span>.
+          </p>
+          <div class="grid grid-cols-1 gap-4">
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-muted mb-1.5">Cloudflare Upload Worker URL</label>
+              <input id="setR2WorkerUrl" type="url" placeholder="https://beaumoore-upload.beaus-c2f.workers.dev" class="w-full bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-2.5 text-sm text-bone focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-muted mb-1.5">Cloudflare ADMIN_SECRET</label>
+              <div class="flex gap-2">
+                <input id="setR2AdminSecret" type="password" placeholder="Paste your Cloudflare ADMIN_SECRET" class="flex-1 bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-2.5 text-sm text-bone focus:outline-none" />
+                <button type="button" onclick="toggleR2SecretVisibility()" id="btnToggleR2Secret" class="bg-obsidian hover:bg-surfaceHover border border-borderSubtle text-xs text-muted hover:text-bone px-4 rounded-xl">Show</button>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="saveAndTestR2Settings()" id="btnTestR2" class="bg-sand hover:bg-sandHover text-obsidian font-medium text-xs uppercase tracking-[0.14em] px-5 py-2.5 rounded-xl transition-all">
+              Save &amp; Test Upload Key
+            </button>
+            <span id="r2TestFeedback" class="text-xs text-muted"></span>
+          </div>
+        </div>
+
         <!-- Dedicated Photography Supabase Sync -->
         <div class="bg-surface border border-borderSubtle rounded-2xl p-6 space-y-4">
           <div class="flex items-center justify-between gap-4">
@@ -766,7 +766,6 @@
             <button onclick="syncWithSupabase(true)" class="bg-obsidian hover:bg-surfaceHover border border-borderSubtle text-bone text-xs uppercase tracking-[0.14em] px-5 py-2.5 rounded-xl">Sync Now</button>
           </div>
 
-          <!-- Collapsible SQL Setup Block -->
           <details class="bg-obsidian border border-borderSubtle rounded-xl p-4">
             <summary class="text-xs font-medium text-sand cursor-pointer select-none">View 1-Click Supabase SQL Setup Table</summary>
             <pre id="supabaseSqlBlock" class="mt-3 text-[11px] text-muted overflow-x-auto leading-relaxed">create table if not exists photo_portal_sync (
@@ -869,7 +868,6 @@ create policy "Allow public photo portal sync"
       <input id="adminPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" onkeydown="if(event.key==='Enter') verifyAdminPin()" class="w-full bg-obsidian border border-borderSubtle focus:border-sand rounded-xl px-4 py-3 text-center text-lg tracking-[0.4em] text-bone mb-2 focus:outline-none" />
       <p id="adminPinError" class="hidden text-xs text-rose-400 mb-3">Incorrect PIN</p>
 
-      <!-- Numeric Keypad -->
       <div class="grid grid-cols-3 gap-2 my-3">
         <button onclick="appendAdminPin('1')" class="bg-obsidian hover:bg-surfaceHover border border-borderSubtle rounded-xl py-2.5 text-sm text-bone">1</button>
         <button onclick="appendAdminPin('2')" class="bg-obsidian hover:bg-surfaceHover border border-borderSubtle rounded-xl py-2.5 text-sm text-bone">2</button>
@@ -895,6 +893,8 @@ create policy "Allow public photo portal sync"
     // -------------------- DEFAULT DATA & CONSTANTS --------------------
     const STORAGE_KEY = 'beau_moore_studio_v1';
     const SYNC_ROW_ID = 'beau_moore_photography';
+    const DEFAULT_R2_WORKER_URL = 'https://beaumoore-upload.beaus-c2f.workers.dev';
+    const MEDIA_DOMAIN_PREFIX = 'https://media.beaumoorephotography.com.au/';
 
     const PACKAGES = [
       {
@@ -1008,7 +1008,9 @@ create policy "Allow public photo portal sync"
         calUrl: '',
         stripeUrl: '',
         supabaseUrl: '',
-        supabaseKey: ''
+        supabaseKey: '',
+        r2WorkerUrl: DEFAULT_R2_WORKER_URL,
+        r2AdminSecret: ''
       }
     };
 
@@ -1042,13 +1044,16 @@ create policy "Allow public photo portal sync"
         state.portfolio = [...DEFAULT_PORTFOLIO];
         state.galleries = JSON.parse(JSON.stringify(DEFAULT_GALLERIES));
       }
+      if (!state.settings.r2WorkerUrl || !state.settings.r2WorkerUrl.trim()) {
+        state.settings.r2WorkerUrl = DEFAULT_R2_WORKER_URL;
+      }
     }
 
     function saveState(pushCloud = true) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (err) {
-        showToast('Browser storage limit reached! Delete old galleries or use External High-Res URLs.', true);
+        showToast('Browser storage limit reached! Paste your Cloudflare R2 Admin Secret in Settings so photos store in R2.', true);
       }
       if (pushCloud && supaClient) {
         syncWithSupabase(false, true);
@@ -1064,7 +1069,7 @@ create policy "Allow public photo portal sync"
       }`;
       el.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3600);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3800);
     }
 
     function copyText(text, successMsg = 'Copied to clipboard') {
@@ -1109,6 +1114,208 @@ create policy "Allow public photo portal sync"
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
+    }
+
+    function compressImageToBlob(file, maxWidth = 2000, quality = 0.88) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob((blob) => {
+              if (blob) resolve(blob);
+              else reject(new Error('Image compression failed'));
+            }, 'image/jpeg', quality);
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // -------------------- CLOUDFLARE R2 UPLOAD HELPERS --------------------
+    function isR2Configured() {
+      return Boolean(
+        state.settings.r2WorkerUrl &&
+        state.settings.r2WorkerUrl.trim() &&
+        state.settings.r2AdminSecret &&
+        state.settings.r2AdminSecret.trim()
+      );
+    }
+
+    function updateR2StatusUI(customLabel = null) {
+      const configured = isR2Configured();
+      const headerBadge = document.getElementById('adminR2Badge');
+      const settingsBadge = document.getElementById('settingsR2Status');
+      const portNotice = document.getElementById('portfolioR2Notice');
+      const portPill = document.getElementById('portfolioR2Pill');
+
+      if (headerBadge) {
+        headerBadge.textContent = configured ? 'R2 Uploads Ready' : 'R2 Uploads: Set Key';
+        headerBadge.className = configured
+          ? 'text-[11px] px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition-colors'
+          : 'text-[11px] px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 transition-colors';
+      }
+      if (settingsBadge) {
+        settingsBadge.textContent = customLabel || (configured ? 'Key Saved' : 'Enter Admin Secret');
+        settingsBadge.className = configured
+          ? 'text-[11px] px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300'
+          : 'text-[11px] px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300';
+      }
+      if (portNotice) {
+        portNotice.classList.toggle('hidden', configured);
+      }
+      if (portPill) {
+        portPill.textContent = configured ? 'Direct to media.beaumoorephotography.com.au' : 'Local Fallback (Set R2 Key)';
+        portPill.className = configured
+          ? 'text-[11px] px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300'
+          : 'text-[11px] px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300';
+      }
+    }
+
+    function buildR2FilePath(folder, originalFilename, forceJpg = true) {
+      const cleanFolder = String(folder || 'portfolio').replace(/^\/+|\/+$/g, '');
+      const base = String(originalFilename || 'photo.jpg')
+        .toLowerCase()
+        .replace(/[^a-z0-9._-]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'photo.jpg';
+      const finalName = forceJpg ? base.replace(/\.[^.]+$/, '') + '.jpg' : base;
+      const rand = Math.random().toString(36).slice(2, 6);
+      return `${cleanFolder}/${Date.now()}-${rand}-${finalName}`;
+    }
+
+    async function uploadBlobToR2(blobOrFile, folder, originalFilename, forceJpg = true) {
+      const workerUrl = (state.settings.r2WorkerUrl || DEFAULT_R2_WORKER_URL).trim();
+      const secret = (state.settings.r2AdminSecret || '').trim();
+      if (!secret) throw new Error('Cloudflare R2 Admin Secret is not set.');
+
+      const filePath = buildR2FilePath(folder, originalFilename, forceJpg);
+      const contentType = forceJpg ? 'image/jpeg' : (blobOrFile.type || 'image/jpeg');
+
+      const res = await fetch(workerUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': contentType,
+          'X-Admin-Secret': secret,
+          'X-File-Path': filePath
+        },
+        body: blobOrFile
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401) {
+        throw new Error('Unauthorized — check your Cloudflare ADMIN_SECRET in Settings.');
+      }
+      if (!res.ok || !data.url) {
+        throw new Error(data.error || `Upload failed (${res.status})`);
+      }
+      return { url: data.url, r2Path: data.path || filePath };
+    }
+
+    async function deleteFromR2(item) {
+      if (!isR2Configured() || !item) return;
+      let path = item.r2Path || '';
+      if (!path && typeof item.url === 'string' && item.url.startsWith(MEDIA_DOMAIN_PREFIX)) {
+        path = item.url.slice(MEDIA_DOMAIN_PREFIX.length);
+      }
+      if (!path) return;
+
+      const workerUrl = (state.settings.r2WorkerUrl || DEFAULT_R2_WORKER_URL).trim();
+      const secret = (state.settings.r2AdminSecret || '').trim();
+      try {
+        await fetch(workerUrl, {
+          method: 'DELETE',
+          headers: {
+            'X-Admin-Secret': secret,
+            'X-File-Path': path
+          }
+        });
+      } catch (err) {
+        console.warn('R2 delete skipped:', err);
+      }
+    }
+
+    function toggleR2SecretVisibility() {
+      const inp = document.getElementById('setR2AdminSecret');
+      const btn = document.getElementById('btnToggleR2Secret');
+      if (!inp || !btn) return;
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        inp.type = 'password';
+        btn.textContent = 'Show';
+      }
+    }
+
+    async function saveAndTestR2Settings() {
+      const urlInput = document.getElementById('setR2WorkerUrl').value.trim() || DEFAULT_R2_WORKER_URL;
+      const secretInput = document.getElementById('setR2AdminSecret').value.trim();
+      const feedback = document.getElementById('r2TestFeedback');
+      const btn = document.getElementById('btnTestR2');
+
+      state.settings.r2WorkerUrl = urlInput;
+      state.settings.r2AdminSecret = secretInput;
+      saveState(false);
+      updateR2StatusUI();
+
+      if (!secretInput) {
+        feedback.textContent = 'Key cleared — paste your ADMIN_SECRET to enable R2 uploads.';
+        feedback.className = 'text-xs text-amber-300';
+        showToast('Cloudflare R2 secret cleared');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Testing...';
+      feedback.textContent = 'Verifying key with beaumoore-upload...';
+      feedback.className = 'text-xs text-muted';
+
+      try {
+        // Worker validates X-Admin-Secret BEFORE checking X-File-Path:
+        // 401 = wrong secret, 400 Missing X-File-Path = verified valid without creating a file.
+        const res = await fetch(urlInput, {
+          method: 'POST',
+          headers: {
+            'X-Admin-Secret': secretInput
+          }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401) {
+          feedback.textContent = 'Key rejected (401 Unauthorized) — double-check your Cloudflare ADMIN_SECRET.';
+          feedback.className = 'text-xs text-rose-400';
+          updateR2StatusUI('Invalid Secret');
+          showToast('Incorrect Cloudflare ADMIN_SECRET', true);
+        } else if (res.status === 400 && String(data.error || '').toLowerCase().includes('x-file-path')) {
+          feedback.textContent = 'Verified! Ready to upload directly to media.beaumoorephotography.com.au.';
+          feedback.className = 'text-xs text-emerald-300';
+          updateR2StatusUI('Verified & Ready');
+          showToast('Cloudflare R2 upload key verified!');
+        } else if (res.ok) {
+          feedback.textContent = 'Connected and ready for uploads!';
+          feedback.className = 'text-xs text-emerald-300';
+          updateR2StatusUI('Verified & Ready');
+          showToast('Cloudflare R2 connected!');
+        } else {
+          feedback.textContent = `Unexpected response (${res.status}): ${data.error || 'Check Worker URL'}`;
+          feedback.className = 'text-xs text-amber-300';
+        }
+      } catch (err) {
+        feedback.textContent = 'Could not reach Worker URL — check your internet connection or Worker URL.';
+        feedback.className = 'text-xs text-rose-400';
+        showToast('Network error testing Cloudflare Worker', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save & Test Upload Key';
+      }
     }
 
     // -------------------- NAVIGATION & ROUTING --------------------
@@ -1214,7 +1421,7 @@ create policy "Allow public photo portal sync"
     }
 
     function renderFaqs() {
-      document.getElementById('faqContainer').innerHTML = FAQS.map((f, i) => `
+      document.getElementById('faqContainer').innerHTML = FAQS.map(f => `
         <details class="group bg-surface border border-borderSubtle rounded-2xl px-6 py-4">
           <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-medium text-bone">
             <span>${escapeHtml(f.q)}</span>
@@ -1673,7 +1880,7 @@ create policy "Allow public photo portal sync"
     function openAdminGate() {
       if (isAdminUnlocked) {
         switchMainView('admin');
-        renderAdminWorkspace();
+        switchAdminTab(activeAdminTab);
         return;
       }
       document.getElementById('adminPinInput').value = '';
@@ -1701,7 +1908,7 @@ create policy "Allow public photo portal sync"
         isAdminUnlocked = true;
         closeAdminGate();
         switchMainView('admin');
-        renderAdminWorkspace();
+        switchAdminTab(activeAdminTab);
       } else {
         document.getElementById('adminPinError').classList.remove('hidden');
         document.getElementById('adminPinInput').value = '';
@@ -1727,6 +1934,7 @@ create policy "Allow public photo portal sync"
     }
 
     function renderAdminWorkspace() {
+      updateR2StatusUI();
       if (activeAdminTab === 'galleries') renderAdminGalleries();
       if (activeAdminTab === 'bookings') renderAdminBookings();
       if (activeAdminTab === 'portfolio') renderAdminPortfolio();
@@ -1827,6 +2035,7 @@ create policy "Allow public photo portal sync"
 
       const favs = g.proofs.filter(p => p.favourite);
       const statuses = ['Proofing Open', 'Favourites Submitted', 'Editing in Progress', 'Finals Ready'];
+      const r2Ready = isR2Configured();
 
       panel.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-borderSubtle pb-5">
@@ -1841,6 +2050,12 @@ create policy "Allow public photo portal sync"
             <button onclick="deleteGallery('${g.id}')" class="text-xs text-rose-400 hover:bg-rose-500/15 border border-rose-500/30 px-3.5 py-2 rounded-xl">Delete Gallery</button>
           </div>
         </div>
+
+        ${!r2Ready ? `
+          <button onclick="switchAdminTab('settings')" class="w-full text-left bg-amber-500/10 hover:bg-amber-500/15 border border-amber-500/35 rounded-xl px-4 py-3 text-xs text-amber-200 transition-colors">
+            <strong>Cloudflare R2 Key not set yet</strong> — click here to paste your <code>ADMIN_SECRET</code> in <strong>Settings &amp; Cloud Sync</strong> so proofs and full-res finals upload directly to <code>media.beaumoorephotography.com.au</code>.
+          </button>
+        ` : ''}
 
         <!-- Client Favourites Review Panel -->
         <div class="bg-obsidian border border-borderSubtle rounded-xl p-5">
@@ -1870,10 +2085,10 @@ create policy "Allow public photo portal sync"
 
         <!-- Upload Proofs -->
         <div>
-          <div class="flex items-center justify-between mb-3">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
             <h4 class="text-sm font-medium text-bone">Proofing Photos (${g.proofs.length})</h4>
             <label class="bg-obsidian hover:bg-surfaceHover border border-sand/40 text-sand text-xs px-4 py-2 rounded-xl cursor-pointer">
-              + Upload Proof Photos (Auto-Compressed 1200px)
+              ${r2Ready ? '+ Upload Proof Photos to R2 (1400px)' : '+ Upload Proof Photos (Local 1200px)'}
               <input type="file" multiple accept="image/*" onchange="adminUploadGalleryPhotos(event, '${g.id}', 'proofs')" class="hidden" />
             </label>
           </div>
@@ -1893,7 +2108,7 @@ create policy "Allow public photo portal sync"
           <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
             <h4 class="text-sm font-medium text-bone">Edited Finals (${g.finals.length})</h4>
             <label class="bg-sand hover:bg-sandHover text-obsidian font-medium text-xs px-4 py-2 rounded-xl cursor-pointer">
-              + Upload Edited Finals (2400px)
+              ${r2Ready ? '+ Upload Full-Res Finals to R2' : '+ Upload Edited Finals (Local 2400px)'}
               <input type="file" multiple accept="image/*" onchange="adminUploadGalleryPhotos(event, '${g.id}', 'finals')" class="hidden" />
             </label>
           </div>
@@ -1939,8 +2154,14 @@ create policy "Allow public photo portal sync"
       showToast('External archive URL saved');
     }
 
-    function deleteGallery(galId) {
-      state.galleries = state.galleries.filter(g => g.id !== galId);
+    async function deleteGallery(galId) {
+      const g = state.galleries.find(x => x.id === galId);
+      if (g && isR2Configured()) {
+        for (const p of [...(g.proofs || []), ...(g.finals || [])]) {
+          await deleteFromR2(p);
+        }
+      }
+      state.galleries = state.galleries.filter(x => x.id !== galId);
       managingGalleryId = null;
       saveState();
       renderAdminGalleries();
@@ -1952,34 +2173,73 @@ create policy "Allow public photo portal sync"
       const g = state.galleries.find(x => x.id === galId);
       if (!g || !files.length) return;
 
-      showToast(`Compressing ${files.length} photo(s)...`);
-      const maxW = target === 'proofs' ? 1200 : 2400;
-      const qual = target === 'proofs' ? 0.78 : 0.88;
+      const useR2 = isR2Configured();
+      let uploadedCount = 0;
 
-      for (const file of files) {
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
         try {
-          const dataUrl = await compressImageFile(file, maxW, qual);
-          if (target === 'proofs') {
-            g.proofs.push({ id: 'pr_' + Date.now() + Math.random().toString(36).slice(2, 6), filename: file.name, url: dataUrl, favourite: false, note: '' });
+          if (useR2) {
+            showToast(`Uploading ${i + 1}/${files.length} to Cloudflare R2...`);
+            let payloadBlob = file;
+            let forceJpg = false;
+            if (target === 'proofs') {
+              payloadBlob = await compressImageToBlob(file, 1400, 0.82);
+              forceJpg = true;
+            }
+            const uploaded = await uploadBlobToR2(payloadBlob, `galleries/${g.slug}/${target}`, file.name, forceJpg);
+            if (target === 'proofs') {
+              g.proofs.push({
+                id: 'pr_' + Date.now() + Math.random().toString(36).slice(2, 6),
+                filename: file.name,
+                url: uploaded.url,
+                r2Path: uploaded.r2Path,
+                favourite: false,
+                note: ''
+              });
+            } else {
+              g.finals.push({
+                id: 'fn_' + Date.now() + Math.random().toString(36).slice(2, 6),
+                filename: file.name,
+                url: uploaded.url,
+                r2Path: uploaded.r2Path
+              });
+            }
+            uploadedCount++;
           } else {
-            g.finals.push({ id: 'fn_' + Date.now() + Math.random().toString(36).slice(2, 6), filename: file.name, url: dataUrl });
+            showToast(`Compressing ${i + 1}/${files.length} locally...`);
+            const maxW = target === 'proofs' ? 1200 : 2400;
+            const qual = target === 'proofs' ? 0.78 : 0.88;
+            const dataUrl = await compressImageFile(file, maxW, qual);
+            if (target === 'proofs') {
+              g.proofs.push({ id: 'pr_' + Date.now() + Math.random().toString(36).slice(2, 6), filename: file.name, url: dataUrl, favourite: false, note: '' });
+            } else {
+              g.finals.push({ id: 'fn_' + Date.now() + Math.random().toString(36).slice(2, 6), filename: file.name, url: dataUrl });
+            }
+            uploadedCount++;
           }
         } catch (err) {
-          showToast(`Skipped ${file.name}`, true);
+          showToast(err.message || `Skipped ${file.name}`, true);
         }
       }
-      saveState();
-      renderAdminGalleries();
-      showToast(`Added ${files.length} photo(s) to ${target}!`);
+
+      if (uploadedCount > 0) {
+        saveState();
+        renderAdminGalleries();
+        showToast(useR2 ? `Uploaded ${uploadedCount} photo(s) live to Cloudflare R2!` : `Added ${uploadedCount} local photo(s) to ${target}`);
+      }
       e.target.value = '';
     }
 
-    function removeGalleryPhoto(galId, target, photoId) {
+    async function removeGalleryPhoto(galId, target, photoId) {
       const g = state.galleries.find(x => x.id === galId);
       if (!g) return;
+      const item = g[target].find(p => p.id === photoId);
+      if (item) await deleteFromR2(item);
       g[target] = g[target].filter(p => p.id !== photoId);
       saveState();
       renderAdminGalleries();
+      showToast('Photo removed');
     }
 
     // -------------------- ADMIN TAB 2: BOOKINGS --------------------
@@ -2052,12 +2312,16 @@ create policy "Allow public photo portal sync"
 
     // -------------------- ADMIN TAB 3: PORTFOLIO MANAGER --------------------
     function renderAdminPortfolio() {
+      updateR2StatusUI();
       document.getElementById('adminPortfolioGrid').innerHTML = state.portfolio.map(p => `
         <div class="relative group bg-surface border border-borderSubtle rounded-xl overflow-hidden">
           <img src="${escapeHtml(p.url)}" class="w-full aspect-[4/5] object-cover" />
           <div class="p-3">
             <div class="text-xs font-medium text-bone truncate">${escapeHtml(p.title)}</div>
-            <div class="text-[10px] text-muted">${escapeHtml(p.category)}</div>
+            <div class="text-[10px] text-muted flex items-center justify-between gap-2">
+              <span>${escapeHtml(p.category)}</span>
+              ${(p.r2Path || (p.url && p.url.startsWith(MEDIA_DOMAIN_PREFIX))) ? '<span class="text-emerald-400">R2</span>' : ''}
+            </div>
           </div>
           <button onclick="adminDeletePortfolio('${p.id}')" class="absolute top-2 right-2 bg-obsidian/85 hover:bg-rose-600 text-bone text-[10px] px-2 py-1 rounded-lg">Delete</button>
         </div>
@@ -2083,25 +2347,66 @@ create policy "Allow public photo portal sync"
     }
 
     async function adminUploadPortfolioFile(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const dataUrl = await compressImageFile(file, 1400, 0.82);
-      state.portfolio.unshift({
-        id: 'p_' + Date.now(),
-        title: document.getElementById('portAddTitle').value.trim() || file.name.replace(/\.[^.]+$/, ''),
-        location: document.getElementById('portAddLocation').value.trim() || 'NSW, Australia',
-        category: document.getElementById('portAddCategory').value,
-        format: document.getElementById('portAddFormat').value.trim() || 'Sony a7 III',
-        url: dataUrl
-      });
-      saveState();
-      renderPortfolio();
-      renderAdminPortfolio();
-      showToast('Uploaded photo to portfolio');
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      const useR2 = isR2Configured();
+      const titleInput = document.getElementById('portAddTitle').value.trim();
+      const locationInput = document.getElementById('portAddLocation').value.trim() || 'NSW, Australia';
+      const categoryInput = document.getElementById('portAddCategory').value;
+      const formatInput = document.getElementById('portAddFormat').value.trim() || 'Sony a7 III';
+      let uploadedCount = 0;
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const fallbackTitle = file.name.replace(/\.[^.]+$/, '');
+        const itemTitle = (files.length === 1 && titleInput) ? titleInput : (titleInput ? `${titleInput} (${i + 1})` : fallbackTitle);
+        try {
+          if (useR2) {
+            showToast(`Uploading ${i + 1}/${files.length} to Cloudflare R2...`);
+            const blob = await compressImageToBlob(file, 2000, 0.88);
+            const uploaded = await uploadBlobToR2(blob, 'portfolio', file.name, true);
+            state.portfolio.unshift({
+              id: 'p_' + Date.now() + Math.random().toString(36).slice(2, 5),
+              title: itemTitle,
+              location: locationInput,
+              category: categoryInput,
+              format: formatInput,
+              url: uploaded.url,
+              r2Path: uploaded.r2Path
+            });
+            uploadedCount++;
+          } else {
+            showToast(`Compressing ${i + 1}/${files.length} locally...`);
+            const dataUrl = await compressImageFile(file, 1400, 0.82);
+            state.portfolio.unshift({
+              id: 'p_' + Date.now() + Math.random().toString(36).slice(2, 5),
+              title: itemTitle,
+              location: locationInput,
+              category: categoryInput,
+              format: formatInput,
+              url: dataUrl
+            });
+            uploadedCount++;
+          }
+        } catch (err) {
+          showToast(err.message || `Failed to upload ${file.name}`, true);
+        }
+      }
+
+      if (uploadedCount > 0) {
+        saveState();
+        renderPortfolio();
+        renderAdminPortfolio();
+        document.getElementById('portAddTitle').value = '';
+        showToast(useR2 ? `Uploaded ${uploadedCount} photo(s) live to Cloudflare R2!` : `Added ${uploadedCount} local photo(s) to portfolio`);
+      }
       e.target.value = '';
     }
 
-    function adminDeletePortfolio(id) {
+    async function adminDeletePortfolio(id) {
+      const item = state.portfolio.find(p => p.id === id);
+      if (item) await deleteFromR2(item);
       state.portfolio = state.portfolio.filter(p => p.id !== id);
       saveState();
       renderPortfolio();
@@ -2114,8 +2419,11 @@ create policy "Allow public photo portal sync"
       document.getElementById('setAdminPin').value = state.settings.adminPin || '5362';
       document.getElementById('setStripeUrl').value = state.settings.stripeUrl || '';
       document.getElementById('setCalUrl').value = state.settings.calUrl || '';
+      document.getElementById('setR2WorkerUrl').value = state.settings.r2WorkerUrl || DEFAULT_R2_WORKER_URL;
+      document.getElementById('setR2AdminSecret').value = state.settings.r2AdminSecret || '';
       document.getElementById('setSupaUrl').value = state.settings.supabaseUrl || '';
       document.getElementById('setSupaKey').value = state.settings.supabaseKey || '';
+      updateR2StatusUI();
     }
 
     function saveAdminSettings() {
@@ -2181,7 +2489,10 @@ create policy "Allow public photo portal sync"
     }
 
     function exportStudioJson() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const safeSettings = { ...state.settings };
+      delete safeSettings.r2AdminSecret;
+      const exportPayload = { ...state, settings: safeSettings };
+      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = `beau-moore-studio-backup-${new Date().toISOString().slice(0, 10)}.json`;
@@ -2201,7 +2512,11 @@ create policy "Allow public photo portal sync"
           if (parsed.galleries) state.galleries = parsed.galleries;
           if (parsed.portfolio) state.portfolio = parsed.portfolio;
           if (parsed.bookings) state.bookings = parsed.bookings;
-          if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
+          if (parsed.settings) {
+            const currentSecret = state.settings.r2AdminSecret;
+            state.settings = { ...state.settings, ...parsed.settings };
+            if (!state.settings.r2AdminSecret && currentSecret) state.settings.r2AdminSecret = currentSecret;
+          }
           saveState();
           renderPortfolio();
           renderAdminWorkspace();
@@ -2236,6 +2551,7 @@ create policy "Allow public photo portal sync"
       renderPricing();
       initBookingMode();
       initSupabase();
+      updateR2StatusUI();
       checkUrlDeepLink();
     });
   </script>
